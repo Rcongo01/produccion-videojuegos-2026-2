@@ -64,5 +64,11 @@ godot --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests -c
 |---|---|---|---|
 | `tests/test_shader_effects.gd` | Unitaria + sistema | 7 | Compilación y `uniform` de los 3 shaders, efectos por estado, Reto 1, materiales independientes y resplandor del plato en la escena real |
 
-**Total del proyecto: 69 casos · 69 pasan.**
+## Guía 13 · Cámaras
+
+| Suite | Tipo | Casos | Qué prueba |
+|---|---|---|---|
+| `tests/test_school_cameras.gd` | Sistema (escena real) | 7 | Una cámara habilitada, cambio con los botones, cámaras que siguen moviéndose ocultas, movimiento vertical, límites, alimentos escondidos y final con estrellas |
+
+**Total del proyecto: 76 casos · 76 pasan.**
 

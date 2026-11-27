@@ -280,3 +280,32 @@ Los alimentos muestran un contorno que comunica su estado, se ondulan mientras s
 * **¿Cómo permite el canal alfa detectar los límites de una silueta?** El alfa dice qué píxeles son parte del dibujo (alfa alto) y cuáles son fondo (alfa 0). Un píxel transparente con un vecino opaco está justo en el borde exterior de la silueta; ahí se pinta el contorno.
 * **¿Qué función cumplen los parámetros uniform y qué ventaja ofrece configurarlos desde el Inspector?** Son valores que el shader recibe desde afuera y que son iguales para todos los píxeles de un dibujo (color, grosor, velocidad). Desde el Inspector se ajustan viendo el resultado, sin tocar el código, y el mismo shader sirve para varios efectos; desde GDScript se cambian en tiempo real, como en el Reto 1.
 
+## [2026-11-17] - Laboratorio 13: Cámaras 2D
+
+### Actividades Realizadas
+
+* Se crearon tres escenarios panorámicos de 1920 × 960 (cocina, comedor y huerta escolar) en `src/scenes/school_cameras/assets/backgrounds/`.
+* Se creó `school_cameras.tscn` con `RoomA`, `RoomB` y `RoomC` lado a lado en el mundo 2D, cada una con su `Camera2D` (`CameraA` habilitada, las demás no).
+* Se programaron los recorridos con Tweens en bucle (`set_loops`, `TRANS_SINE`, `EASE_IN_OUT`).
+* Se creó la interfaz en un `CanvasLayer` con los botones `CAM 01`, `CAM 02` y `CAM 03` conectados a `_on_camera_*_pressed()`.
+* **Reto 1:** cada cámara tiene un patrón distinto: CAM 01 horizontal (4 s), CAM 02 horizontal (5 s) con un vaivén vertical paralelo (3 s) y CAM 03 recorre las cuatro esquinas con pausas.
+* **Reto 2:** tercera habitación (huerta) con su cámara y su botón.
+* Se convirtió en minijuego: encontrar 9 alimentos saludables escondidos en las cámaras sin tocar los ultraprocesados; se agregó al menú principal.
+* Se agregó el shader de monitor (viñeta, líneas y estática al cambiar de cámara).
+* Se escribieron 7 pruebas GdUnit4 (76/76 en total).
+
+### Desafíos y Soluciones
+
+* **Desafío:** los valores de la guía (±480) suponen un viewport de 960 × 540; el juego usa 1280 × 720 y la cámara mostraba franjas vacías a los lados.
+* **Solución:** el recorrido se calculó como (1920 − 1280) / 2 = 320 y, además, se pusieron límites de cámara iguales al borde de cada imagen para que una ventana más ancha tampoco muestre zonas vacías.
+* **Desafío:** con el `ButtonGroup` el botón activo y los demás se veían iguales.
+* **Solución:** el monitor activo usa el estilo principal (amarillo) y los otros el secundario (verde).
+* **Desafío:** un alimento sobre la nevera quedaba tapado por el mensaje superior, y el botón "Jugar otra vez" no se leía sobre la tarjeta clara del resultado.
+* **Solución:** se movió ese lugar al alféizar de la ventana y el botón usa el estilo principal.
+* **Desafío:** había que confirmar que la cámara no dejara la vista desplazada al volver al menú.
+* **Solución:** se comprobó con una ejecución automática que, al liberar la escena, el `canvas_transform` vuelve a (0, 0) y el menú se ve normal.
+
+### Estado Final
+
+El niño ve tres zonas del colegio por cámaras que patrullan solas, cambia de monitor con CAM 01/02/03 y busca los alimentos saludables; cada cámara continúa su recorrido aunque no se esté viendo.
+
