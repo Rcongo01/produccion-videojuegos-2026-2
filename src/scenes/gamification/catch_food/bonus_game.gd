@@ -141,7 +141,7 @@ func win_game() -> void:
 	EventBus.bonus_obtained.emit(bonus)
 	EventBus.sound_requested.emit("win")
 	result_label.text = "%s\n+%d puntos para un plato o una lonchera de al menos %d puntos.\n\n%s" % [
-		"¡Perfecto! Ganaste una estrella dorada sin tocar ningún ultraprocesado." if perfect else "¡Ganaste una estrella!",
+		("¡Perfecto, %s! Ganaste una estrella dorada sin tocar ningún ultraprocesado." if perfect else "¡Ganaste una estrella, %s!") % GlobalManager.display_name(),
 		value, bonus_minimum_score, GlobalManager.GABA_MESSAGES[2]]
 	result_panel.show()
 
@@ -154,7 +154,7 @@ func lose_game() -> void:
 	if lives <= 0:
 		result_label.text = "Atrapaste demasiados ultraprocesados.\nFíjate en los sellos negros y esquívalos.\n¡Inténtalo otra vez!"
 	else:
-		result_label.text = "Esta vez no ganaste la estrella.\n¡Inténtalo otra vez!"
+		result_label.text = "Esta vez no ganaste la estrella.\n¡Inténtalo otra vez, %s!" % GlobalManager.display_name()
 	result_panel.show()
 
 

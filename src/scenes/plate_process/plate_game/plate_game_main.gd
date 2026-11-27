@@ -316,7 +316,7 @@ func _close_help() -> void:
 func _on_general_timer_timeout() -> void:
 	_end_game()
 	EventBus.sound_requested.emit("lose")
-	show_panel("¡Se acabó el tiempo!",
+	show_panel("¡Se acabó el tiempo, %s!" % GlobalManager.display_name(),
 		"Tu plato quedó incompleto. ¡Inténtalo otra vez!",
 		"Alimentos ubicados: %d / %d" % [GlobalManager.selection["correct"], GlobalManager.round_size()],
 		GlobalManager.GABA_MESSAGES[8])
@@ -334,7 +334,7 @@ func finish_game() -> void:
 			"minimum_score": perfect_bonus_minimum_score,
 		})
 		desc += "\n¡Sin errores! Ganaste una estrella de +%d puntos." % perfect_bonus_value
-	show_panel("¡Plato completo!", desc,
+	show_panel("¡Plato completo, %s!" % GlobalManager.display_name(), desc,
 		"Alimentos ubicados: %d / %d · Errores: %d" % [
 			GlobalManager.selection["correct"], GlobalManager.round_size(), GlobalManager.selection["wrong"]],
 		GlobalManager.GABA_MESSAGES.pick_random())
