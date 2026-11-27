@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/scenes/school_cameras/hidden_food.gd" id="1_item"]
+[ext_resource type="Shader" path="res://src/shaders/food_outline.gdshader" id="2_outline"]
+
+[sub_resource type="ShaderMaterial" id="Mat_outline"]
+resource_local_to_scene = true
+shader = ExtResource("2_outline")
+shader_parameter/outline_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/outline_size = 4.0
+
+[sub_resource type="CircleShape2D" id="Circle_item"]
+radius = 42.0
+
+[node name="HiddenFood" type="Area2D"]
+script = ExtResource("1_item")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="OutlineSprite" type="Sprite2D" parent="Sprite2D"]
+z_index = -1
+material = SubResource("Mat_outline")
+scale = Vector2(1.02, 1.02)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_item")
