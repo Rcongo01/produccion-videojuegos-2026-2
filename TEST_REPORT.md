@@ -51,3 +51,12 @@ godot --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests -c
 | Día 1 superado desbloquea el Día 2; Día 3 entrega el diploma | ✅ |
 | *Borrar progreso* vuelve a la bienvenida | ✅ |
 | Exportación Web sigue funcionando (las pruebas y GdUnit4 se excluyen) | ✅ |
+
+## Guía 11 · Agente autónomo
+
+| Suite | Tipo | Casos | Qué prueba |
+|---|---|---|---|
+| `tests/test_platito_helper.gd` | Unitaria + integración | 13 | `handle_click()` compartido, reglas de `is_valid_target`, energía, colores por estado y el agente completando una pista solo |
+
+**Total del proyecto: 62 casos · 62 pasan.**
+

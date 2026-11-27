@@ -215,3 +215,37 @@ Se implementó una interfaz dinámica para seleccionar alimentos y modificar vis
 
 El juego tiene un objetivo claro, se personaliza con el nombre del niño y cuenta con 49 pruebas automatizadas en verde (versión `v0.9.0-beta`).
 
+## [2026-11-03] - Laboratorio 11: Agente autónomo mediante FSM
+
+### Actividades Realizadas
+
+* Se creó la escena `platito_helper.tscn` (`Node2D`) con `Sprite` (2 cuadros), `RayCast2D`, `EnergyBar` y un haz `Line2D` que muestra hacia dónde mira el sensor.
+* Se implementó la FSM `BUSCANDO → MOVIENDOSE → INTERACTUANDO → SIN_ENERGIA` con colores por estado y energía con `energy_drain`, `energy_cost` y `energy_regen`.
+* Se agregó al alimento la interacción **pista**: `handle_click()` pinta un tercio del anillo con el color del grupo; al completarse muestra el nombre del grupo.
+* El jugador pide la pista con clic derecho (acción `hint` en el Input Map); el agente usa `interact_agent()`, que delega en la misma función.
+* Se creó la capa de física **alimentos** para el sensor; los alimentos ubicados salen de la capa.
+* Platito se pausa con la ayuda, se detiene al terminar y no aparece si el niño apagó las pistas.
+* Se escribieron 13 pruebas GdUnit4 (62/62 en total), incluida una prueba de integración del agente.
+* Se midió el reto opcional con 6 configuraciones de parámetros (ver `doc/guias/guia_11_agente_autonomo.md`).
+
+### Desafíos y Soluciones
+
+* **Desafío:** Platito se quedaba en `MOVIENDOSE` frente a la papa de la fila inferior hasta gastar toda su energía.
+* **Solución:** la zona de vuelo terminaba en y = 580 y la bandeja estaba en y ≈ 655: nunca llegaba a 60 px. Se amplió la zona para cubrir todas las bandejas y se agregó una regla de percepción: un alimento fuera del alcance de la zona no es un objetivo válido. Hay una prueba para ese caso.
+* **Desafío:** el rayo chocaba con los alimentos ya ubicados en el plato y no veía los de la mesa.
+* **Solución:** al ubicarse, el alimento pone `collision_layer = 0`; el rayo solo mira la capa "alimentos".
+* **Desafío:** con el `modulate` de la guía, el personaje rojo de Nutri se veía casi negro en azul.
+* **Solución:** se dibujó a Platito blanco (un plato), así cada color de estado se lee claramente.
+* **Desafío:** el haz del sensor atravesaba el panel de información.
+* **Solución:** el rayo mide 900 px pero solo se dibujan hasta 240 px.
+
+### Estado Final
+
+Platito explora la mesa, identifica alimentos sin pista y les revela el color de su grupo con energía limitada. El jugador puede hacer lo mismo con clic derecho.
+
+### Reflexión
+
+1. **¿Qué diferencia a un agente autónomo de una secuencia fija de acciones?** Una secuencia fija hace siempre lo mismo en el mismo orden. Platito decide en cada momento según lo que percibe: si el rayo ve un alimento sin pista va hacia él, si el niño se lo lleva mientras vuela cambia de plan y vuelve a buscar, y si no tiene energía descansa. El mismo código produce comportamientos distintos en cada partida.
+2. **¿Qué ventajas tiene exponer métodos programáticos para interactuar con los objetos?** El alimento no necesita saber quién lo toca: el clic del jugador, Platito o una prueba usan `interact_agent()` / `handle_click()` y obtienen el mismo resultado. No se duplica lógica, un cambio en la pista se aplica a todos, y se puede comprobar el comportamiento sin simular el mouse.
+3. **¿Si hiciera una prueba automatizada de integración para este proyecto, cómo empezaría?** Ya se hizo una: se crean un alimento real y a Platito en la misma escena, se dejan correr los fotogramas de física y se comprueba que el alimento terminó con la pista completa, que el agente pasó por `MOVIENDOSE` e `INTERACTUANDO` y que gastó energía. El siguiente paso sería abrir `plate_game_main.tscn` con `scene_runner`, usar `interact_agent()` y el arrastre programático para ubicar los 12 alimentos y comprobar el panel final y la estrella guardada.
+
