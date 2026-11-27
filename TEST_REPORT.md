@@ -58,5 +58,11 @@ godot --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests -c
 |---|---|---|---|
 | `tests/test_platito_helper.gd` | Unitaria + integración | 13 | `handle_click()` compartido, reglas de `is_valid_target`, energía, colores por estado y el agente completando una pista solo |
 
-**Total del proyecto: 62 casos · 62 pasan.**
+## Guía 12 · Shaders
+
+| Suite | Tipo | Casos | Qué prueba |
+|---|---|---|---|
+| `tests/test_shader_effects.gd` | Unitaria + sistema | 7 | Compilación y `uniform` de los 3 shaders, efectos por estado, Reto 1, materiales independientes y resplandor del plato en la escena real |
+
+**Total del proyecto: 69 casos · 69 pasan.**
 

@@ -32,6 +32,9 @@ enum FoodState {
 @onready var lbl_name: Label = $LblName
 @onready var hint_ring: Node2D = $HintRing
 @onready var lbl_group: Label = $LblGroup
+# Lab 12: sprite auxiliar del contorno y material de la onda (se quita cuando no se usa)
+@onready var outline_sprite: Sprite2D = $Sprite2D/OutlineSprite
+var wave_material: ShaderMaterial
 
 var food_id: String = ""
 var home_tray: Node2D = null
@@ -47,6 +50,11 @@ func _ready() -> void:
 	mouse_exited.connect(_on_mouse_exited)
 	timer.timeout.connect(_on_timer_timeout)
 	sprite.texture = load(GlobalManager.food_texture_path(food_id))
+	# Lab 12: el contorno usa la misma textura; los efectos empiezan apagados
+	outline_sprite.texture = sprite.texture
+	wave_material = sprite.material
+	sprite.material = null
+	outline_sprite.visible = false
 	lbl_name.text = GlobalManager.foods[food_id]["name"]
 	timer.start(appear_duration)
 	animate_appear()
@@ -77,6 +85,7 @@ func change_state(next_state: FoodState) -> bool:
 	previous_state = current_state
 	current_state = next_state
 	play_transition_animation(previous_state, current_state)
+	_refresh_effects()
 	_play_transition_sound(previous_state, current_state)
 	_update_hint_visibility()
 	state_changed.emit(self, previous_state, current_state)
@@ -269,12 +278,14 @@ func animate_rejected() -> void:
 # El cursor cambia a "mano" sobre un alimento que se puede tomar (convención de arrastre)
 func _on_mouse_entered() -> void:
 	mouse_over = true
+	_refresh_effects()
 	if current_state == FoodState.DISPONIBLE:
 		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
 func _on_mouse_exited() -> void:
 	mouse_over = false
+	_refresh_effects()
 	if current_state != FoodState.ARRASTRANDO:
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
@@ -318,6 +329,7 @@ func handle_click() -> bool:
 			if hint_level >= hint_steps:
 				lbl_group.text = group["short"]
 				_update_hint_visibility()
+				_refresh_effects()
 				EventBus.sound_requested.emit("hint")
 			return true
 		_:
@@ -344,4 +356,39 @@ func animate_interaction() -> void:
 func _update_hint_visibility() -> void:
 	hint_ring.visible = current_state != FoodState.UBICADO
 	lbl_group.visible = not needs_hint() and current_state == FoodState.DISPONIBLE
+
+
+# --- Lab 12: efectos con shaders según el estado ------------------------------------------
+
+func _refresh_effects() -> void:
+	# Contorno: alimento que se puede tomar y está bajo el puntero (Reto 1: también al rechazarse)
+	outline_sprite.visible = (is_interactable() and mouse_over) or current_state == FoodState.RECHAZADO
+	if outline_sprite.visible:
+		_update_outline_style()
+	# Onda: solo mientras el niño lleva el alimento hacia el plato
+	if wave_material:
+		sprite.material = wave_material if current_state == FoodState.ARRASTRANDO else null
+
+
+func is_interactable() -> bool:
+	match current_state:
+		FoodState.DISPONIBLE:
+			return true
+		_:
+			return false
+
+
+# Reto 1: color y grosor del contorno según el estado y la pista
+func _update_outline_style() -> void:
+	var color := Color(1.0, 0.85, 0.2)  # se puede tomar
+	var size := 4.0
+	if current_state == FoodState.RECHAZADO:
+		color = Color(1.0, 0.3, 0.3)  # no va en ese grupo
+		size = 5.0
+	elif not needs_hint():
+		color = GlobalManager.groups[GlobalManager.foods[food_id]["group"]]["color"]  # pista completa
+		size = 5.0
+	var mat := outline_sprite.material as ShaderMaterial
+	mat.set_shader_parameter("outline_color", color)
+	mat.set_shader_parameter("outline_size", size)
 
