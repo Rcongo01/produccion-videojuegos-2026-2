@@ -13,8 +13,9 @@ const JUNK := ["gaseosa", "papas_fritas", "chocolatina", "gomitas", "hamburguesa
 	"galletas", "jugo_caja", "refresco"]
 const ROOM_NAMES := ["Cocina del colegio", "Comedor", "Huerta escolar"]
 # Lugares donde puede aparecer un alimento, en píxeles de la imagen (esquina superior izquierda = 0, 0)
+# Quedan entre la barra superior y los monitores para que la cámara los muestre
 const ROOM_SLOTS := [
-	[Vector2(195, 190), Vector2(480, 555), Vector2(760, 555), Vector2(1260, 555), Vector2(1450, 555), Vector2(1830, 555)],
+	[Vector2(1330, 318), Vector2(480, 555), Vector2(760, 555), Vector2(1260, 555), Vector2(1450, 555), Vector2(1830, 555)],
 	[Vector2(245, 550), Vector2(425, 550), Vector2(885, 550), Vector2(1065, 550), Vector2(1525, 550), Vector2(1705, 550)],
 	[Vector2(190, 300), Vector2(450, 625), Vector2(700, 625), Vector2(960, 625), Vector2(1320, 625), Vector2(1840, 640)],
 ]

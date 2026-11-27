@@ -251,7 +251,6 @@ theme_override_constants/separation = 12
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"SecondaryButton"
 text = "Jugar otra vez"
 icon = ExtResource("ic_play")
 
