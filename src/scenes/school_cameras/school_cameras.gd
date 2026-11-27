@@ -153,6 +153,8 @@ func _select_camera(index: int) -> void:
 	var buttons: Array[Button] = [btn_camera_a, btn_camera_b, btn_camera_c]
 	for i in buttons.size():
 		buttons[i].set_pressed_no_signal(i == index)
+		# El monitor activo es amarillo (acción principal); los otros, verdes
+		buttons[i].theme_type_variation = &"" if i == index else &"SecondaryButton"
 	lbl_cam.text = "CAM %02d · %s" % [index + 1, ROOM_NAMES[index]]
 	_play_static()
 
@@ -204,10 +206,12 @@ func _on_item_picked(item: Area2D) -> void:
 		found_by_room[item.room_index] += 1
 		item.collect()
 		EventBus.sound_requested.emit("correct")
-		_show_message("¡Bien! %s es saludable. Te faltan %d." % [food_name, total_healthy() - total_found()])
 		_update_counters()
 		if total_found() >= total_healthy():
+			_show_message("¡Bien! %s es saludable. ¡Los encontraste todos!" % food_name)
 			_finish()
+		else:
+			_show_message("¡Bien! %s es saludable. Te faltan %d." % [food_name, total_healthy() - total_found()])
 	else:
 		wrong_taps += 1
 		item.reject()
