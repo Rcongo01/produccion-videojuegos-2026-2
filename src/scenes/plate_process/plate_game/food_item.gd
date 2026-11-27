@@ -381,13 +381,13 @@ func is_interactable() -> bool:
 # Reto 1: color y grosor del contorno según el estado y la pista
 func _update_outline_style() -> void:
 	var color := Color(1.0, 0.85, 0.2)  # se puede tomar
-	var size := 2.0
+	var size := 4.0
 	if current_state == FoodState.RECHAZADO:
 		color = Color(1.0, 0.3, 0.3)  # no va en ese grupo
-		size = 4.0
+		size = 5.0
 	elif not needs_hint():
 		color = GlobalManager.groups[GlobalManager.foods[food_id]["group"]]["color"]  # pista completa
-		size = 3.0
+		size = 5.0
 	var mat := outline_sprite.material as ShaderMaterial
 	mat.set_shader_parameter("outline_color", color)
 	mat.set_shader_parameter("outline_size", size)
