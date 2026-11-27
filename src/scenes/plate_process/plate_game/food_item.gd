@@ -213,9 +213,11 @@ func animate_available_to_dragging() -> void:
 
 
 func animate_back_to_tray() -> void:
+	# Lab 10 (Issue #4): sin bandeja asignada el alimento se queda donde está en vez de fallar
+	var target: Vector2 = home_tray.global_position if is_instance_valid(home_tray) else global_position
 	var tween := create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(self, "global_position", home_tray.global_position, 0.25) \
+	tween.tween_property(self, "global_position", target, 0.25) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "scale", Vector2.ONE * tray_scale, 0.2)
 	tween.tween_property(sprite, "modulate", Color.WHITE, 0.25)
