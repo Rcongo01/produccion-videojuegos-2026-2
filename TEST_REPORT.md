@@ -70,5 +70,21 @@ godot --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests -c
 |---|---|---|---|
 | `tests/test_school_cameras.gd` | Sistema (escena real) | 7 | Una cámara habilitada, cambio con los botones, cámaras que siguen moviéndose ocultas, movimiento vertical, límites, alimentos escondidos y final con estrellas |
 
-**Total del proyecto: 76 casos · 76 pasan.**
+## Guía 14 · Exportación
+
+| Suite | Tipo | Casos | Qué prueba |
+|---|---|---|---|
+| `tests/test_export_presets.gd` | Configuración | 4 | Presets Windows y Web, `.exe` con paquete incrustado, Web sin hilos ni aislamiento, exclusión de pruebas y documentación, versión 1.0.0 |
+
+**Total del proyecto (v1.0.0): 80 casos · 80 pasan** (`doc/qa/gdunit_ejecucion_3_version_1_0.txt`).
+
+### Pruebas de las versiones exportadas
+
+| Prueba | Resultado |
+|---|---|
+| `MiPlatoSaludable.exe` es un ejecutable PE32+ x86-64 | ✅ |
+| El paquete exportado con el preset de Windows arranca fuera del editor | ✅ |
+| Web en Google Chrome: bienvenida, nombre, menú, cámaras CAM 01/02/03 | ✅ |
+| Web: el progreso se conserva al recargar la página | ✅ |
+| Doble clic en el `.exe` en un PC con Windows | Pendiente (hacerlo antes de entregar) |
 

@@ -309,3 +309,33 @@ Los alimentos muestran un contorno que comunica su estado, se ondulan mientras s
 
 El niño ve tres zonas del colegio por cámaras que patrullan solas, cambia de monitor con CAM 01/02/03 y busca los alimentos saludables; cada cámara continúa su recorrido aunque no se esté viendo.
 
+## [2026-11-24] - Laboratorio 14: Exportación y Publicación
+
+### Actividades Realizadas
+
+* Se instalaron las plantillas de exportación de Godot 4.7.2 (Windows x86_64 y Web).
+* Se creó el preset **Windows Desktop** (`build/windows/MiPlatoSaludable.exe`, sin depuración, paquete incrustado) y se revisó el preset **Web** (`build/web/index.html`, sin hilos ni cabeceras de aislamiento).
+* Se excluyeron del producto las pruebas, GdUnit4, los reportes y la documentación, y se agregó `tests/test_export_presets.gd` para vigilar esa configuración (80/80 pruebas).
+* Se marcó la versión `1.0.0` en el proyecto y en Créditos.
+* Se probaron las versiones exportadas fuera del editor y la versión Web en Google Chrome, incluida la recarga de la página para comprobar el guardado.
+* Se prepararon `MiPlatoSaludable_Windows_v1.0.0.zip` y `MiPlatoSaludable_Web_itchio.zip` (con `index.html` en la raíz) y el texto de la página de itch.io.
+
+### Desafíos y Soluciones
+
+* **Desafío:** el `.exe` no se pudo abrir con Wine en el entorno de compilación.
+* **Solución:** se verificó que el archivo es un ejecutable PE de 64 bits, se ejecutó el mismo paquete exportado con el motor en modo producto y se probó la versión Web completa; la prueba con doble clic queda para un PC con Windows.
+* **Desafío:** en la versión Web los botones de cámara se probaron con clics por coordenadas y el primer clic cayó en el borde del botón.
+* **Solución:** se midieron las posiciones en la captura y se repitió la prueba: CAM 02 y CAM 03 cambian correctamente.
+* **Desafío:** la exportación con datos del ejecutable (ícono, empresa) exige `rcedit`.
+* **Solución:** se desactivó `application/modify_resources` para que la exportación funcione en cualquier equipo.
+
+### Estado Final
+
+El juego tiene un ejecutable de Windows, una versión Web probada en el navegador y un paquete listo para itch.io (versión `v1.0.0`).
+
+### Retrospectiva del semestre
+
+* **Qué funcionó:** crecer guía por guía sobre la misma arquitectura (EventBus, GlobalManager, FSM, Resources); cada guía nueva se pudo agregar sin reescribir las anteriores, y las pruebas de la Guía 10 avisaron cuando algo se rompía.
+* **Qué mejoraría:** escribir las pruebas desde el principio y no al final; probar con niños reales en tabletas.
+* **Lo más importante que aprendí:** que un juego educativo no es solo la mecánica: cada efecto (el ayudante, los shaders, las cámaras) se adaptó para enseñar algo y no solo para verse bien.
+
