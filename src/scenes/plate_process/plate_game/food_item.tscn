@@ -12,6 +12,7 @@ shader_parameter/wave_frequency = 24.0
 shader_parameter/wave_speed = 3.0
 
 [sub_resource type="ShaderMaterial" id="Mat_outline"]
+resource_local_to_scene = true
 shader = ExtResource("4_outline")
 shader_parameter/outline_color = Color(1, 0.85, 0.2, 1)
 shader_parameter/outline_size = 2.0
