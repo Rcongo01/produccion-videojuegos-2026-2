@@ -9,7 +9,7 @@
 **Universidad Antonio Nariño (UAN)**<br>
 Facultad de Ingeniería de Sistemas y Computación
 
-![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-2.0%20tipado-355570) ![Renderer](https://img.shields.io/badge/Renderer-Compatibility-2e7d32) ![Avance](https://img.shields.io/badge/Avance-Gu%C3%ADa%2013%20de%2014-f2c14e) ![Web](https://img.shields.io/badge/Exportaci%C3%B3n-Web%20HTML5-e44d26?logo=html5&logoColor=white)
+![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-2.0%20tipado-355570) ![Renderer](https://img.shields.io/badge/Renderer-Compatibility-2e7d32) ![Avance](https://img.shields.io/badge/Avance-Gu%C3%ADa%2014%20de%2014-f2c14e) ![Web](https://img.shields.io/badge/Exportaci%C3%B3n-Web%20%2B%20Windows-e44d26?logo=html5&logoColor=white) ![Versión](https://img.shields.io/badge/Versi%C3%B3n-1.0.0-2e7d32) ![Pruebas](https://img.shields.io/badge/GdUnit4-80%2F80-2e7d32)
 
 </div>
 
@@ -64,6 +64,7 @@ Este repositorio es el proyecto integrador del semestre 2026-2: el juego crece g
 | 11 | Agentes autónomos (IA) | *Platito*: ayudante con máquina de estados, `RayCast2D` y energía que busca alimentos y les revela la pista de su grupo. | ✅ |
 | 12 | Shaders 2D | Contorno que cambia según el estado del alimento, onda al arrastrar y brillo del plato (`.gdshader`). | ✅ |
 | 13 | Cámaras | *Cámaras del colegio*: cocina, comedor y huerta panorámicas con una `Camera2D` cada una, recorridos con Tween y monitores CAM 01/02/03. | ✅ |
+| 14 | Exportación y publicación | Ejecutable de Windows, versión Web y paquete para itch.io. | ✅ |
 
 Cada guía se desarrolla en su propia rama `lab-N`, se fusiona en `main` y se marca con la etiqueta `lab-N-final`.
 
@@ -124,13 +125,14 @@ src/
 │       ├── assets/
 │       └── plate_game/
 └── shaders/   Shaders 2D (Guía 12)
-tests/        Pruebas automatizadas GdUnit4 (76 casos)
+tests/        Pruebas automatizadas GdUnit4 (80 casos)
 addons/       GdUnit4 (MIT)
 doc/
 ├── adr/      Registros de decisiones de arquitectura (ADR)
 ├── guias/    Qué se aplicó de cada guía
 ├── ux/       Prueba de uso, análisis de interacciones e iconografía
 ├── qa/       Ejecuciones de pruebas, sesiones de depuración e incidencias
+├── publicacion/  Datos para itch.io (Guía 14)
 └── img/      Capturas para este README
 DEVLOG.md     Bitácora de desarrollo
 TEST_REPORT.md, registro_depuracion.md, BACKLOG.md   Calidad (Guía 10)
@@ -143,15 +145,24 @@ Todos los archivos y carpetas usan `snake_case`, y cada escena vive junto a su s
 - **Engine:** Godot Engine 4.7 (renderizador *Compatibility* para portabilidad web)
 - **Lenguaje:** GDScript 2.0 (tipado estricto)
 - **Versionamiento:** Git / GitHub con ramas por guía y Conventional Commits
-- **Pruebas:** GdUnit4 6.2.2 (76 casos: unitarias, integración y sistema)
+- **Pruebas:** GdUnit4 6.2.2 (80 casos: unitarias, integración, sistema y exportación)
 - **Documentación:** ADR + DEVLOG
 
-## 🌐 Versión Web
+## 📦 Descargas y versión Web
 
-El preset **Web** ya está configurado en `export_presets.cfg` (sin hilos y sin cabeceras de aislamiento).
+| Plataforma | Cómo se obtiene |
+|---|---|
+| **Windows** (64 bits) | `MiPlatoSaludable.exe`: un solo archivo, sin instalar. Se genera con el preset **Windows Desktop** (`build/windows/`). |
+| **Web** | Preset **Web** (`build/web/index.html`), sin hilos ni cabeceras de aislamiento; se publica en itch.io como juego HTML de 1280 × 720. |
 
-1. En Godot: **Proyecto → Exportar… → Web → Exportar Proyecto** (desactiva *Exportar con depuración*).
-2. La exportación queda en `build/web/index.html` (la carpeta `build/` está excluida de Git).
+Exportar sin abrir el editor (requiere las plantillas de Godot 4.7.2):
+
+```bash
+godot --headless --path . --export-release "Windows Desktop" build/windows/MiPlatoSaludable.exe
+godot --headless --path . --export-release "Web" build/web/index.html
+```
+
+La carpeta `build/` no se sube al repositorio. Pasos de publicación en [`doc/publicacion/itchio.md`](doc/publicacion/itchio.md) y en la [guía 14](doc/guias/guia_14_exportacion.md).
 
 ## ▶️ Cómo abrir el proyecto
 
@@ -167,7 +178,7 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 
 ## 🏷️ Versiones
 
-`lab-1` · `lab-2` · `lab-2-final` · `lab-3-final` · `lab-4-final` · `lab-5-final` · `lab-6-final` · `lab-7-final` · `lab-8-final` · `lab-9-final` · `lab-10-final` · `v0.9.0-beta` · `lab-11-final` · `lab-12-final` · `lab-13-final`
+`lab-1` · `lab-2` · `lab-2-final` · `lab-3-final` · `lab-4-final` · `lab-5-final` · `lab-6-final` · `lab-7-final` · `lab-8-final` · `lab-9-final` · `lab-10-final` · `v0.9.0-beta` · `lab-11-final` · `lab-12-final` · `lab-13-final` · `lab-14-final` · `v1.0.0`
 
 ## 📚 Documentación
 
@@ -184,9 +195,10 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 - [`doc/guias/guia_11_agente_autonomo.md`](doc/guias/guia_11_agente_autonomo.md): qué pide la Guía 11 y cómo se aplicó al juego.
 - [`doc/guias/guia_12_shaders.md`](doc/guias/guia_12_shaders.md): qué pide la Guía 12 y cómo se aplicó al juego.
 - [`doc/guias/guia_13_camaras.md`](doc/guias/guia_13_camaras.md): qué pide la Guía 13 y cómo se aplicó al juego.
+- [`doc/guias/guia_14_exportacion.md`](doc/guias/guia_14_exportacion.md): qué pide la Guía 14 y cómo se aplicó al juego.
 - [`doc/ux/`](doc/ux/): prueba de uso, análisis Situación / Mejora / Resultado e iconografía (Guía 8).
 - [`TEST_REPORT.md`](TEST_REPORT.md), [`registro_depuracion.md`](registro_depuracion.md), [`BACKLOG.md`](BACKLOG.md) y [`doc/qa/`](doc/qa/): pruebas, depuración e incidencias (Guía 10).
-- Decisiones de arquitectura: [ADR-001](doc/adr/ADR-001-colocalizacion.md), [ADR-002](doc/adr/ADR-002-event-bus-navegacion.md), [ADR-003](doc/adr/ADR-003-global-manager-button-nav.md), [ADR-004](doc/adr/ADR-004-gamificacion-recompensas.md), [ADR-005](doc/adr/ADR-005-fsm-animaciones.md), [ADR-006](doc/adr/ADR-006-theme-ux.md), [ADR-007](doc/adr/ADR-007-resources-interfaz-dinamica.md), [ADR-008](doc/adr/ADR-008-pruebas-automatizadas.md), [ADR-009](doc/adr/ADR-009-agente-autonomo.md), [ADR-010](doc/adr/ADR-010-shaders.md), [ADR-011](doc/adr/ADR-011-camaras.md).
+- Decisiones de arquitectura: [ADR-001](doc/adr/ADR-001-colocalizacion.md), [ADR-002](doc/adr/ADR-002-event-bus-navegacion.md), [ADR-003](doc/adr/ADR-003-global-manager-button-nav.md), [ADR-004](doc/adr/ADR-004-gamificacion-recompensas.md), [ADR-005](doc/adr/ADR-005-fsm-animaciones.md), [ADR-006](doc/adr/ADR-006-theme-ux.md), [ADR-007](doc/adr/ADR-007-resources-interfaz-dinamica.md), [ADR-008](doc/adr/ADR-008-pruebas-automatizadas.md), [ADR-009](doc/adr/ADR-009-agente-autonomo.md), [ADR-010](doc/adr/ADR-010-shaders.md), [ADR-011](doc/adr/ADR-011-camaras.md), [ADR-012](doc/adr/ADR-012-exportacion.md).
 
 ## 📜 Créditos y licencias
 
@@ -211,6 +223,7 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 | ![Shaders: contornos y resplandor del plato](doc/img/shaders.jpg)<br>*Shaders: contornos y resplandor del plato* | ![Contorno según el estado](doc/img/shaders_contorno.jpg)<br>*Contorno: tomar · pista · arrastrando (onda) · rechazado* |
 | ![CAM 01: cocina del colegio](doc/img/camaras_cocina.jpg)<br>*Cámaras del colegio · CAM 01 cocina* | ![CAM 02: comedor](doc/img/camaras_comedor.jpg)<br>*CAM 02 comedor* |
 | ![CAM 03: huerta](doc/img/camaras_huerta.jpg)<br>*CAM 03 huerta escolar* | ![Resultado de la búsqueda](doc/img/camaras_resultado.jpg)<br>*¡Encontraste todo!* |
+| ![Versión Web en Chrome](doc/img/web_menu.jpg)<br>*Versión Web en el navegador (progreso guardado)* | ![Cámaras en la versión Web](doc/img/web_camaras.jpg)<br>*Cámaras del colegio en la versión Web* |
 | ![Plato: acierto con +10 y racha](doc/img/plato.jpg)<br>*Plato: acierto con +10 y racha* | ![Mano guía e instrucciones progresivas](doc/img/plato_guia.jpg)<br>*Mano guía e instrucciones progresivas* |
 
 ## 👨‍💻 Autor
