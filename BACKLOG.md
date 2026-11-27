@@ -11,7 +11,7 @@ Prioridad: **Alta** (bloquea a los jugadores), **Media**, **Baja**. Estado al ce
 | B-05 | Corregir #4: alimento sin bandeja | Bug | Media | ✅ Hecho |
 | B-06 | Pruebas automatizadas de reglas, integración y sistema | Calidad | Alta | ✅ Hecho (49 casos) |
 | B-07 | Ayudante autónomo que dé pistas en el plato | Funcionalidad | Media | ✅ Hecho (Lab 11: Platito) |
-| B-08 | Efectos visuales con shaders (contorno, brillo) | Visual | Media | Pendiente (Guía 12) |
+| B-08 | Efectos visuales con shaders (contorno, brillo) | Visual | Media | ✅ Hecho (Lab 12) |
 | B-09 | Nueva zona con cámaras | Funcionalidad | Baja | Pendiente (Guía 13) |
 | B-10 | Ejecutable de Windows y publicación en itch.io | Entrega | Alta | Pendiente (Guía 14) |
 | B-11 | Migrar los alimentos del plato a `Resource` | Deuda técnica | Baja | Pendiente |

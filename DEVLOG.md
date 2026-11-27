@@ -249,3 +249,34 @@ Platito explora la mesa, identifica alimentos sin pista y les revela el color de
 2. **¿Qué ventajas tiene exponer métodos programáticos para interactuar con los objetos?** El alimento no necesita saber quién lo toca: el clic del jugador, Platito o una prueba usan `interact_agent()` / `handle_click()` y obtienen el mismo resultado. No se duplica lógica, un cambio en la pista se aplica a todos, y se puede comprobar el comportamiento sin simular el mouse.
 3. **¿Si hiciera una prueba automatizada de integración para este proyecto, cómo empezaría?** Ya se hizo una: se crean un alimento real y a Platito en la misma escena, se dejan correr los fotogramas de física y se comprueba que el alimento terminó con la pista completa, que el agente pasó por `MOVIENDOSE` e `INTERACTUANDO` y que gastó energía. El siguiente paso sería abrir `plate_game_main.tscn` con `scene_runner`, usar `interact_agent()` y el arrastre programático para ubicar los 12 alimentos y comprobar el panel final y la estrella guardada.
 
+## [2026-11-10] - Laboratorio 12: Shaders 2D
+
+### Actividades Realizadas
+
+* Se creó la carpeta `src/shaders/` con `food_outline.gdshader` (contorno con 8 muestras vecinas y `discard`) y `food_wave.gdshader` (onda que desplaza las coordenadas UV con `sin` y `TIME`).
+* Se agregó `OutlineSprite` como hijo del sprite del alimento (misma textura, `z_index = -1`, escala 1.02) con su `ShaderMaterial`.
+* Se implementaron `_refresh_effects()` e `is_interactable()` en `food_item.gd`, llamados al entrar y salir el puntero, al cambiar de estado y al completar la pista.
+* La onda se activa solo mientras el niño arrastra el alimento (equivalente a `COCINANDO`).
+* **Reto 1:** el contorno cambia de color y grosor por código: amarillo al poder tomarse, color del grupo con la pista completa y rojo al rechazarse.
+* **Reto 2:** `plate_glow.gdshader`, un resplandor que late alrededor del plato mientras haya un alimento en camino, animado solo con `TIME`.
+* Se escribieron 7 pruebas GdUnit4 (69/69 en total).
+
+### Desafíos y Soluciones
+
+* **Desafío:** al rechazar un alimento, el contorno de **todos** los alimentos se ponía rojo.
+* **Solución:** el `ShaderMaterial` del contorno era un recurso compartido por todas las instancias. Se marcó `resource_local_to_scene = true` para que cada alimento tenga su copia; hay una prueba para que no vuelva a pasar.
+* **Desafío:** con los valores de la guía (grosor 1, escala 1.01) el contorno casi no se veía en las texturas pequeñas.
+* **Solución:** se probaron combinaciones con capturas ampliadas; escala 1.06 dejaba un hueco oscuro, así que se usó escala 1.02 con grosor 4 a 5.
+* **Desafío:** el resplandor del plato se apagaba si aparecía un alimento nuevo mientras se arrastraba otro.
+* **Solución:** la condición pasó de "el alimento que cambió está en ARRASTRANDO" a "algún alimento está en ARRASTRANDO".
+
+### Estado Final
+
+Los alimentos muestran un contorno que comunica su estado, se ondulan mientras se llevan al plato y el plato brilla para indicar dónde soltarlos, sin cambiar la lógica del juego.
+
+### Reflexión
+
+* **¿Qué diferencia existe entre modificar las coordenadas UV de una textura y transformar la posición de un objeto?** Transformar la posición mueve la geometría: el alimento cambia de lugar y su área de colisión con él. Modificar las UV deja el alimento quieto y cambia qué parte de la imagen se lee en cada píxel; por eso la onda deforma el dibujo sin afectar el arrastre ni la colisión.
+* **¿Cómo permite el canal alfa detectar los límites de una silueta?** El alfa dice qué píxeles son parte del dibujo (alfa alto) y cuáles son fondo (alfa 0). Un píxel transparente con un vecino opaco está justo en el borde exterior de la silueta; ahí se pinta el contorno.
+* **¿Qué función cumplen los parámetros uniform y qué ventaja ofrece configurarlos desde el Inspector?** Son valores que el shader recibe desde afuera y que son iguales para todos los píxeles de un dibujo (color, grosor, velocidad). Desde el Inspector se ajustan viendo el resultado, sin tocar el código, y el mismo shader sirve para varios efectos; desde GDScript se cambian en tiempo real, como en el Reto 1.
+
