@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://src/scenes/plate_process/assets/mission/trophy.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_level")
+number = 3
+title = "Viernes · Chef"
+description = "Llegan 5 niños con muy poco tiempo. Supera este día y gana tu diploma."
+orders_count = 5
+time_limit = 30
+stars_goal = 12
+icon = ExtResource("2_icon")
