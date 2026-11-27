@@ -1,0 +1,209 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/scenes/welcome/welcome_panel.gd" id="1_welcome"]
+[ext_resource type="Theme" path="res://src/assets/ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/menu_background.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/mascot_nutri.png" id="4_mascot"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/play.png" id="5_play"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/back.png" id="6_back"]
+
+[sub_resource type="StyleBoxFlat" id="Bubble"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(1, 1, 1, 0.97)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Field"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.98, 0.93, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.91, 0.72, 0.29, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="FieldFocus"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.42, 0.75, 0.29, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="Avatar"]
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="AvatarOn"]
+bg_color = Color(0.95, 0.76, 0.31, 0.45)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.85, 0.35, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="WelcomePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_welcome")
+avatar_style = SubResource("Avatar")
+avatar_selected_style = SubResource("AvatarOn")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MascotColumn" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 60.0
+offset_right = 470.0
+offset_bottom = 560.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Bubble" type="PanelContainer" parent="MascotColumn"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Bubble")
+
+[node name="LblBubble" type="Label" parent="MascotColumn/Bubble"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17, 0.2, 0.17, 1)
+theme_override_font_sizes/font_size = 21
+text = "¡Hola! Soy Nutri. Antes de empezar, ¿cómo te llamas?"
+autowrap_mode = 3
+
+[node name="Mascot" type="TextureRect" parent="MascotColumn"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_mascot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 50.0
+offset_right = 1230.0
+offset_bottom = 500.0
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblTitle" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "¡Bienvenido a Mi Plato Saludable!"
+horizontal_alignment = 1
+
+[node name="LblName" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.76, 0.31, 1)
+theme_override_font_sizes/font_size = 22
+text = "1. Escribe tu nombre"
+
+[node name="NameEdit" type="LineEdit" parent="Card/VBox"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17, 0.2, 0.17, 1)
+theme_override_colors/font_placeholder_color = Color(0.55, 0.55, 0.5, 1)
+theme_override_colors/caret_color = Color(0.17, 0.2, 0.17, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("Field")
+theme_override_styles/focus = SubResource("FieldFocus")
+placeholder_text = "Tu nombre"
+max_length = 20
+caret_blink = true
+
+[node name="LblHint" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.88, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+text = "Solo letras, de 2 a 14."
+
+[node name="LblAvatar" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.76, 0.31, 1)
+theme_override_font_sizes/font_size = 22
+text = "2. Elige tu compañero de juego"
+
+[node name="AvatarGrid" type="GridContainer" parent="Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 8
+
+[node name="HBoxButtons" type="HBoxContainer" parent="Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 12
+
+[node name="BtnBack" type="Button" parent="Card/VBox/HBoxButtons"]
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Volver"
+icon = ExtResource("6_back")
+
+[node name="BtnStart" type="Button" parent="Card/VBox/HBoxButtons"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_font_sizes/font_size = 26
+disabled = true
+text = "¡A jugar!"
+icon = ExtResource("5_play")
