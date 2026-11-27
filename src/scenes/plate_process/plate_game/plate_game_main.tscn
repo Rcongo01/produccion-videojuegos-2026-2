@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/scenes/plate_process/plate_game/plate_game_main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/scenes/plate_process/plate_game/plate.gd" id="2_plate"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/help.png" id="ic_help"]
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/close.png" id="ic_close"]
 [ext_resource type="PackedScene" path="res://src/scenes/plate_process/plate_game/platito_helper.tscn" id="6_helper"]
+[ext_resource type="Shader" path="res://src/shaders/plate_glow.gdshader" id="7_glow"]
 
 [sub_resource type="StyleBoxFlat" id="Style_info"]
 bg_color = Color(0.08, 0.17, 0.14, 0.92)
@@ -45,6 +46,14 @@ content_margin_top = 26.0
 content_margin_right = 30.0
 content_margin_bottom = 26.0
 
+[sub_resource type="ShaderMaterial" id="Mat_glow"]
+shader = ExtResource("7_glow")
+shader_parameter/glow_color = Color(1, 0.86, 0.35, 1)
+shader_parameter/inner_radius = 0.37
+shader_parameter/outer_radius = 0.5
+shader_parameter/pulse_speed = 3.0
+shader_parameter/min_intensity = 0.45
+
 [node name="PlateGame" type="Node2D"]
 script = ExtResource("1_main")
 
@@ -52,6 +61,16 @@ script = ExtResource("1_main")
 position = Vector2(470, 395)
 script = ExtResource("2_plate")
 sector_scene = ExtResource("4_sector")
+
+[node name="PlateGlow" type="ColorRect" parent="Plate"]
+visible = false
+show_behind_parent = true
+material = SubResource("Mat_glow")
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+mouse_filter = 2
 
 [node name="Trays" type="Node2D" parent="."]
 

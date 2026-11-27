@@ -132,6 +132,8 @@ func _on_food_changed(food_id: String) -> void:
 # Lab 8: instrucciones progresivas a partir de la FSM de cada alimento
 func _on_food_state_changed(food: Node, _from_state: int, to_state: int) -> void:
 	idle_time = 0.0
+	# Lab 12 (Reto 2): el plato brilla mientras el niño lleva un alimento
+	$Plate.set_glow(to_state == 2)
 	match to_state:
 		2:  # ARRASTRANDO
 			_set_hint(HINT_DRAGGING)
