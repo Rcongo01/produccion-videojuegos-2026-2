@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/scenes/plate_process/plate_game/plate_game_main.gd" id="1_main"]
 [ext_resource type="Script" path="res://src/scenes/plate_process/plate_game/plate.gd" id="2_plate"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://src/assets/ui/hand_pointer.png" id="tx_hand"]
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/help.png" id="ic_help"]
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/close.png" id="ic_close"]
+[ext_resource type="PackedScene" path="res://src/scenes/plate_process/plate_game/platito_helper.tscn" id="6_helper"]
 
 [sub_resource type="StyleBoxFlat" id="Style_info"]
 bg_color = Color(0.08, 0.17, 0.14, 0.92)
@@ -77,6 +78,9 @@ position = Vector2(156, 288)
 
 [node name="FoodTray8" parent="Trays" instance=ExtResource("3_tray")]
 position = Vector2(340, 136)
+
+[node name="PlatitoHelper" parent="." instance=ExtResource("6_helper")]
+position = Vector2(130, 170)
 
 [node name="TimerGameover" type="Timer" parent="."]
 process_callback = 1
@@ -379,6 +383,8 @@ text = "1.  Toca un alimento de los que están alrededor del plato.
 3.  Si aciertas, el panel de la derecha te cuenta para qué sirve ese grupo.
 4.  Si te equivocas, el alimento vuelve a su lugar y recibes una pista.
 5.  Ubica los 12 alimentos antes de que se acabe el tiempo.
+6.  ¿Dudas? Haz clic derecho sobre un alimento: su anillo se pinta con el color de su grupo.
+     Platito, el platico volador, también te da pistas mientras tenga energía.
 
 Mientras esta ventana está abierta, el tiempo se detiene."
 autowrap_mode = 3

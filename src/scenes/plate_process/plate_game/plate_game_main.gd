@@ -42,6 +42,8 @@ const STREAK_STEPS := [3, 5, 8, 12]
 @onready var hand: Sprite2D = $TutorialHand
 @onready var float_layer: Node2D = $FloatLayer
 @onready var confetti: CPUParticles2D = $Confetti
+# Lab 11: agente autónomo que revela pistas
+@onready var helper: Node2D = $PlatitoHelper
 
 var game_over: bool = false
 var streak: int = 0
@@ -49,6 +51,7 @@ var idle_time: float = 0.0
 var last_drop_position: Vector2 = Vector2.ZERO
 var hand_tween: Tween = null
 var low_time_pulsing: bool = false
+var helper_announced: bool = false
 
 
 func _ready() -> void:
@@ -69,6 +72,11 @@ func _ready() -> void:
 		_start_tutorial_hand()
 	)
 	_setup_confetti()
+	# Lab 11: Platito solo ayuda si el niño tiene las pistas activadas en Ajustes
+	if GlobalManager.settings["show_hints"]:
+		helper.hint_given.connect(_on_helper_hint)
+	else:
+		helper.stop()
 	_show_instructions()
 	_set_hint(HINT_START)
 	_update_count()
@@ -300,12 +308,15 @@ func _open_help() -> void:
 	if game_over:
 		return
 	timer_gameover.paused = true
+	helper.set_physics_process(false)
 	help_popup.show()
 	EventBus.sound_requested.emit("click")
 
 
 func _close_help() -> void:
 	timer_gameover.paused = false
+	if GlobalManager.settings["show_hints"]:
+		helper.set_physics_process(true)
 	help_popup.hide()
 	idle_time = 0.0
 	EventBus.sound_requested.emit("click")
@@ -345,6 +356,7 @@ func _end_game() -> void:
 		return
 	game_over = true
 	timer_gameover.stop()
+	helper.stop()
 	_stop_tutorial_hand(false)
 	if lbl_time.has_meta("pulse"):
 		lbl_time.get_meta("pulse").kill()
@@ -373,3 +385,11 @@ func show_panel(title: String, desc: String, count: String, message: String) -> 
 	result_panel.scale = Vector2(0.6, 0.6)
 	var tween := create_tween()
 	tween.tween_property(result_panel, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# Lab 11: la primera pista completa de Platito se explica en la barra de instrucciones
+func _on_helper_hint(food: Node2D, complete: bool) -> void:
+	if complete and not helper_announced and not game_over:
+		helper_announced = true
+		_set_hint("Platito pintó el anillo de %s con el color de su grupo" % GlobalManager.foods[food.food_id]["name"])
+
