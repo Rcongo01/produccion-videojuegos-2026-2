@@ -24,10 +24,14 @@ enum FoodState {
 @export var reject_duration: float = 0.7
 @export var tray_scale: float = 0.62
 @export var placed_scale: float = 0.42
+# Lab 11: cuántos toques necesita la pista completa (anillo en 3 partes)
+@export var hint_steps: int = 3
 
 @onready var timer: Timer = $Timer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var lbl_name: Label = $LblName
+@onready var hint_ring: Node2D = $HintRing
+@onready var lbl_group: Label = $LblGroup
 
 var food_id: String = ""
 var home_tray: Node2D = null
@@ -35,6 +39,7 @@ var current_state: FoodState = FoodState.APARECIENDO
 var previous_state: FoodState = FoodState.APARECIENDO
 var mouse_over: bool = false
 var hovered_sector: Area2D = null
+var hint_level: int = 0
 
 
 func _ready() -> void:
@@ -73,6 +78,7 @@ func change_state(next_state: FoodState) -> bool:
 	current_state = next_state
 	play_transition_animation(previous_state, current_state)
 	_play_transition_sound(previous_state, current_state)
+	_update_hint_visibility()
 	state_changed.emit(self, previous_state, current_state)
 	if current_state == FoodState.RECHAZADO:
 		timer.start(reject_duration)
@@ -109,6 +115,9 @@ func process_disponible(_delta: float) -> void:
 	sprite.scale = sprite.scale.lerp(Vector2.ONE * target, 0.2)
 	if mouse_over and Input.is_action_just_pressed("interact"):
 		change_state(FoodState.ARRASTRANDO)
+	# Lab 11: el jugador pide una pista con clic derecho; la acción vive en handle_click()
+	elif mouse_over and Input.is_action_just_pressed("hint"):
+		handle_click()
 
 
 func process_arrastrando(_delta: float) -> void:
@@ -237,6 +246,8 @@ func animate_dragging_to_placed() -> void:
 func animate_to_plate(target: Vector2) -> void:
 	z_index = 5
 	input_pickable = false
+	# Lab 11: un alimento ubicado ya no es visible para el sensor del ayudante
+	collision_layer = 0
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(self, "global_position", target, 0.3) \
@@ -288,3 +299,49 @@ func nudge() -> void:
 	for i in 2:
 		tween.tween_property(sprite, "scale", Vector2.ONE * tray_scale * 1.25, 0.15)
 		tween.tween_property(sprite, "scale", Vector2.ONE * tray_scale, 0.15)
+
+
+# --- Lab 11: interacción compartida por el jugador y el ayudante autónomo ----------------
+
+# Revela una parte de la pista: el anillo se llena con el color del grupo y, al completarse,
+# aparece el nombre del grupo. No revisa el mouse ni el clic: eso es de quien la invoca.
+# Devuelve true si la interacción se pudo hacer.
+func handle_click() -> bool:
+	match current_state:
+		FoodState.DISPONIBLE:
+			if needs_hint() == false:
+				return false
+			hint_level += 1
+			var group: Dictionary = GlobalManager.groups[GlobalManager.foods[food_id]["group"]]
+			hint_ring.show_hint(float(hint_level) / hint_steps, group["color"])
+			animate_interaction()
+			if hint_level >= hint_steps:
+				lbl_group.text = group["short"]
+				_update_hint_visibility()
+				EventBus.sound_requested.emit("hint")
+			return true
+		_:
+			return false
+
+
+# Interfaz para sistemas externos (el ayudante, una prueba automatizada): misma lógica que el jugador
+func interact_agent() -> bool:
+	return handle_click()
+
+
+func needs_hint() -> bool:
+	return hint_level < hint_steps
+
+
+func animate_interaction() -> void:
+	var tween := create_tween()
+	tween.tween_property(sprite, "scale", Vector2(1.18, 0.88) * tray_scale, 0.06)
+	tween.tween_property(sprite, "scale", Vector2.ONE * tray_scale, 0.12) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+# El anillo acompaña al alimento mientras está en la mesa; el nombre del grupo solo en reposo
+func _update_hint_visibility() -> void:
+	hint_ring.visible = current_state != FoodState.UBICADO
+	lbl_group.visible = not needs_hint() and current_state == FoodState.DISPONIBLE
+

@@ -9,7 +9,7 @@
 **Universidad Antonio Nariño (UAN)**<br>
 Facultad de Ingeniería de Sistemas y Computación
 
-![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-2.0%20tipado-355570) ![Renderer](https://img.shields.io/badge/Renderer-Compatibility-2e7d32) ![Avance](https://img.shields.io/badge/Avance-Gu%C3%ADa%2010%20de%2014-f2c14e) ![Web](https://img.shields.io/badge/Exportaci%C3%B3n-Web%20HTML5-e44d26?logo=html5&logoColor=white)
+![Godot](https://img.shields.io/badge/Godot-4.7-478CBF?logo=godotengine&logoColor=white) ![GDScript](https://img.shields.io/badge/GDScript-2.0%20tipado-355570) ![Renderer](https://img.shields.io/badge/Renderer-Compatibility-2e7d32) ![Avance](https://img.shields.io/badge/Avance-Gu%C3%ADa%2011%20de%2014-f2c14e) ![Web](https://img.shields.io/badge/Exportaci%C3%B3n-Web%20HTML5-e44d26?logo=html5&logoColor=white)
 
 </div>
 
@@ -29,6 +29,7 @@ Este repositorio es el proyecto integrador del semestre 2026-2: el juego crece g
 
 - La primera vez el juego te pide tu **nombre** y un **compañero** (avatar). Desde ahí Nutri te llama por tu nombre.
 - **Armar mi plato**: **arrastra** cada alimento hasta su división del plato. La primera vez, una **mano guía** te muestra cómo. Toca **?** para la ayuda.
+- ¿Dudas? **Clic derecho** sobre un alimento pinta su anillo con el color de su grupo. **Platito**, el platico volador, también da pistas solo, mientras tenga energía.
 - **Lonchera Express · Misión de 3 días**: cada día llegan niños con un pedido y poco tiempo. Toca un compartimento (bebida, fruta, plato principal o snack) y elige un alimento. ¡Ojo con los ultraprocesados y sus sellos negros!
 - Cada lonchera gana hasta 3 estrellas: **completa**, **cumple el pedido** y **sin ultraprocesados**. Junta las estrellas de la **meta del día** para desbloquear el siguiente; al superar el Día 3 recibes el **Diploma de Chef de Loncheras Saludables**.
 - **Ganar estrellas: Atrapa lo saludable**: atrapa frutas y verduras y esquiva gaseosas y ultraprocesados (3 vidas). Las estrellas suman puntos al plato o a la lonchera.
@@ -59,6 +60,7 @@ Este repositorio es el proyecto integrador del semestre 2026-2: el juego crece g
 | 8 | Evaluación y mejora de UX | Prueba de uso, Theme con estados, íconos, menú con la mascota Nutri, ayuda, mano guía, sonidos y popup de confirmación. | ✅ |
 | 9 | Interfaz dinámica con Resources | *Lonchera Express*: alimentos y pedidos como `Resource`, lista generada por código, lonchera de 4 compartimentos y minijuego *Atrapa lo saludable*. | ✅ |
 | 10 | Depuración, pruebas y calidad | Bienvenida con nombre y avatar, misión de 3 días con meta y diploma, 49 pruebas GdUnit4 y 4 defectos corregidos. | ✅ |
+| 11 | Agentes autónomos (IA) | *Platito*: ayudante con máquina de estados, `RayCast2D` y energía que busca alimentos y les revela la pista de su grupo. | ✅ |
 
 Cada guía se desarrolla en su propia rama `lab-N`, se fusiona en `main` y se marca con la etiqueta `lab-N-final`.
 
@@ -83,6 +85,7 @@ Cada guía se desarrolla en su propia rama `lab-N`, se fusiona en `main` y se ma
 - **`IngredientDatabase`** y **`OrderDatabase`**: catálogos de 31 alimentos y 9 pedidos; agregar uno nuevo es crear un `.tres`, sin tocar código.
 - La lista de botones y la lonchera se **generan desde los datos**; `EventBus.ingredient_selected` y `lunchbox_total_changed` comunican la elección.
 - Los días de la misión son **`LevelData`** (`Resource`); el `GlobalManager` guarda el jugador, el mejor resultado por día y desbloquea el siguiente.
+- **Agente autónomo Platito** (`platito_helper.gd`): percibe con `RayCast2D`, decide con una FSM (`BUSCANDO`, `MOVIENDOSE`, `INTERACTUANDO`, `SIN_ENERGIA`) y actúa con `interact_agent()`, la misma lógica que el clic derecho del jugador.
 - **Pruebas automatizadas** con GdUnit4 en `tests/`: unitarias, de integración (EventBus) y de sistema; las pruebas usan su propio archivo de guardado.
 
 ## 📁 Estructura de Directorios del Repositorio
@@ -114,7 +117,7 @@ src/
     └── plate_process/
         ├── assets/
         └── plate_game/
-tests/        Pruebas automatizadas GdUnit4 (49 casos)
+tests/        Pruebas automatizadas GdUnit4 (62 casos)
 addons/       GdUnit4 (MIT)
 doc/
 ├── adr/      Registros de decisiones de arquitectura (ADR)
@@ -133,7 +136,7 @@ Todos los archivos y carpetas usan `snake_case`, y cada escena vive junto a su s
 - **Engine:** Godot Engine 4.7 (renderizador *Compatibility* para portabilidad web)
 - **Lenguaje:** GDScript 2.0 (tipado estricto)
 - **Versionamiento:** Git / GitHub con ramas por guía y Conventional Commits
-- **Pruebas:** GdUnit4 6.2.2 (49 casos: unitarias, integración y sistema)
+- **Pruebas:** GdUnit4 6.2.2 (62 casos: unitarias, integración y sistema)
 - **Documentación:** ADR + DEVLOG
 
 ## 🌐 Versión Web
@@ -157,7 +160,7 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 
 ## 🏷️ Versiones
 
-`lab-1` · `lab-2` · `lab-2-final` · `lab-3-final` · `lab-4-final` · `lab-5-final` · `lab-6-final` · `lab-7-final` · `lab-8-final` · `lab-9-final` · `lab-10-final` · `v0.9.0-beta`
+`lab-1` · `lab-2` · `lab-2-final` · `lab-3-final` · `lab-4-final` · `lab-5-final` · `lab-6-final` · `lab-7-final` · `lab-8-final` · `lab-9-final` · `lab-10-final` · `v0.9.0-beta` · `lab-11-final`
 
 ## 📚 Documentación
 
@@ -171,9 +174,10 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 - [`doc/guias/guia_08_ux.md`](doc/guias/guia_08_ux.md): qué pide la Guía 8 y cómo se aplicó al juego.
 - [`doc/guias/guia_09_resources.md`](doc/guias/guia_09_resources.md): qué pide la Guía 9 y cómo se aplicó al juego.
 - [`doc/guias/guia_10_calidad.md`](doc/guias/guia_10_calidad.md): qué pide la Guía 10 y cómo se aplicó al juego.
+- [`doc/guias/guia_11_agente_autonomo.md`](doc/guias/guia_11_agente_autonomo.md): qué pide la Guía 11 y cómo se aplicó al juego.
 - [`doc/ux/`](doc/ux/): prueba de uso, análisis Situación / Mejora / Resultado e iconografía (Guía 8).
 - [`TEST_REPORT.md`](TEST_REPORT.md), [`registro_depuracion.md`](registro_depuracion.md), [`BACKLOG.md`](BACKLOG.md) y [`doc/qa/`](doc/qa/): pruebas, depuración e incidencias (Guía 10).
-- Decisiones de arquitectura: [ADR-001](doc/adr/ADR-001-colocalizacion.md), [ADR-002](doc/adr/ADR-002-event-bus-navegacion.md), [ADR-003](doc/adr/ADR-003-global-manager-button-nav.md), [ADR-004](doc/adr/ADR-004-gamificacion-recompensas.md), [ADR-005](doc/adr/ADR-005-fsm-animaciones.md), [ADR-006](doc/adr/ADR-006-theme-ux.md), [ADR-007](doc/adr/ADR-007-resources-interfaz-dinamica.md), [ADR-008](doc/adr/ADR-008-pruebas-automatizadas.md).
+- Decisiones de arquitectura: [ADR-001](doc/adr/ADR-001-colocalizacion.md), [ADR-002](doc/adr/ADR-002-event-bus-navegacion.md), [ADR-003](doc/adr/ADR-003-global-manager-button-nav.md), [ADR-004](doc/adr/ADR-004-gamificacion-recompensas.md), [ADR-005](doc/adr/ADR-005-fsm-animaciones.md), [ADR-006](doc/adr/ADR-006-theme-ux.md), [ADR-007](doc/adr/ADR-007-resources-interfaz-dinamica.md), [ADR-008](doc/adr/ADR-008-pruebas-automatizadas.md), [ADR-009](doc/adr/ADR-009-agente-autonomo.md).
 
 ## 📜 Créditos y licencias
 
@@ -193,6 +197,7 @@ Para ver el proyecto tal como quedó al terminar una guía: `git checkout lab-N-
 | ![Misión cumplida](doc/img/mision_cumplida.jpg)<br>*¡Misión cumplida!* | ![Lonchera Express: pedido con tiempo y 4 compartimentos](doc/img/lonchera.jpg)<br>*Lonchera Express: pedido con tiempo y 4 compartimentos* |
 | ![Calificación del pedido (hasta 3 estrellas)](doc/img/lonchera_resultado.jpg)<br>*Calificación del pedido* | ![Día no superado](doc/img/dia_no_superado.jpg)<br>*Día no superado: inténtalo otra vez* |
 | ![Atrapa lo saludable: esquiva los ultraprocesados](doc/img/minijuego.jpg)<br>*Atrapa lo saludable: esquiva los ultraprocesados* | ![¡Ronda terminada!](doc/img/popup_lonchera.jpg)<br>*¡Ronda terminada!* |
+| ![Platito busca alimentos sin pista](doc/img/platito.jpg)<br>*Platito (azul: moviéndose) y su barra de energía* | ![Anillo de pista con el color del grupo](doc/img/platito_pista.jpg)<br>*¡Pista! El anillo toma el color del grupo* |
 | ![Plato: acierto con +10 y racha](doc/img/plato.jpg)<br>*Plato: acierto con +10 y racha* | ![Mano guía e instrucciones progresivas](doc/img/plato_guia.jpg)<br>*Mano guía e instrucciones progresivas* |
 
 ## 👨‍💻 Autor

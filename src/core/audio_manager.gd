@@ -14,6 +14,8 @@ const SOUNDS := {
 	"win": preload("res://src/assets/audio/win.wav"),
 	"lose": preload("res://src/assets/audio/lose.wav"),
 	"streak": preload("res://src/assets/audio/streak.wav"),
+	# Lab 11: pista revelada por el jugador o por el ayudante
+	"hint": preload("res://src/assets/audio/hint.wav"),
 }
 const POOL_SIZE := 6
 
