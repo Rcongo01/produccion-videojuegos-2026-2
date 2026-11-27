@@ -1,0 +1,114 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/scenes/plate_process/lunchbox_levels.gd" id="1_levels"]
+[ext_resource type="PackedScene" path="res://src/components/navigation/button_nav.tscn" id="2_nav"]
+[ext_resource type="Theme" path="res://src/assets/ui/ui_theme.tres" id="3_theme"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/back.png" id="4_back"]
+[ext_resource type="Texture2D" path="res://src/scenes/plate_process/assets/mission/ribbon.png" id="5_ribbon"]
+[ext_resource type="Texture2D" path="res://src/scenes/plate_process/assets/mission/chef.png" id="6_chef"]
+
+[sub_resource type="StyleBoxFlat" id="Band"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.17, 0.14, 0.82)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="LunchboxLevels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_levels")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 24.0
+offset_right = -40.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Band")
+
+[node name="HBox" type="HBoxContainer" parent="VBox/Header"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Chef" type="TextureRect" parent="VBox/Header/HBox"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("6_chef")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texts" type="VBoxContainer" parent="VBox/Header/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LblTitle" type="Label" parent="VBox/Header/HBox/Texts"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Misión: Lonchera Express"
+
+[node name="LblMission" type="Label" parent="VBox/Header/HBox/Texts"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 0.92, 1)
+theme_override_font_sizes/font_size = 18
+text = "..."
+autowrap_mode = 3
+
+[node name="LevelCards" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Rules" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Band")
+
+[node name="RulesRow" type="HBoxContainer" parent="VBox/Rules"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxButtons" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BtnBack" parent="VBox/HBoxButtons" instance=ExtResource("2_nav")]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Menú"
+icon = ExtResource("4_back")
+target_scene = "res://src/scenes/main/menu_panel.tscn"
+discard_previous = true
+
+[node name="Spacer" type="Control" parent="VBox/HBoxButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnDiploma" parent="VBox/HBoxButtons" instance=ExtResource("2_nav")]
+visible = false
+custom_minimum_size = Vector2(320, 56)
+layout_mode = 2
+text = "Ver mi diploma"
+icon = ExtResource("5_ribbon")
+theme_override_constants/icon_max_width = 36
+target_scene = "res://src/scenes/plate_process/lunchbox_diploma.tscn"
