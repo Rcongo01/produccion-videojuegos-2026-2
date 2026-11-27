@@ -658,12 +658,16 @@ func load_progress() -> void:
 		return
 	# JSON convierte los enteros en float: se normalizan al cargarlos.
 	# Se usa assign() porque un Array genérico no puede asignarse a un Array tipado.
+	# Lab 10 (Issue #1 y #2): cada campo se valida por separado. Un campo dañado se ignora
+	# sin interrumpir la carga del resto (antes un "null" detenía la función y se perdía el récord).
 	bonuses.clear()
-	for bonus in data.get("bonuses", []):
-		if bonus is Dictionary and bonus.has("value") and bonus.has("minimum_score"):
-			bonuses.append({"value": int(bonus["value"]), "minimum_score": int(bonus["minimum_score"])})
-	best_score = int(data.get("best_score", 0))
-	lunch_best = int(data.get("lunch_best", 0))
+	var loaded_bonuses = data.get("bonuses", [])
+	if loaded_bonuses is Array:
+		for bonus in loaded_bonuses:
+			if bonus is Dictionary and bonus.has("value") and bonus.has("minimum_score"):
+				bonuses.append({"value": int(bonus["value"]), "minimum_score": int(bonus["minimum_score"])})
+	best_score = _to_int(data.get("best_score", 0))
+	lunch_best = _to_int(data.get("lunch_best", 0))
 	# Lab 10: jugador y misión (se validan los tipos por si el archivo fue editado a mano)
 	var loaded_name = data.get("player_name", "")
 	player_name = sanitize_player_name(loaded_name) if loaded_name is String else ""
@@ -673,13 +677,23 @@ func load_progress() -> void:
 	var loaded_levels = data.get("levels_best", {})
 	if loaded_levels is Dictionary:
 		for key in loaded_levels:
-			levels_best[str(key)] = int(loaded_levels[key])
-	groups_learned.assign(data.get("groups_learned", []).filter(func(g) -> bool: return groups.has(g)))
+			levels_best[str(key)] = _to_int(loaded_levels[key])
+	var loaded_groups = data.get("groups_learned", [])
+	groups_learned.assign(loaded_groups.filter(func(g) -> bool: return g is String and groups.has(g)) if loaded_groups is Array else [])
 	var loaded_settings = data.get("settings", {})
 	if loaded_settings is Dictionary:
 		settings["show_hints"] = bool(loaded_settings.get("show_hints", true))
 		settings["sound_enabled"] = bool(loaded_settings.get("sound_enabled", true))
 		settings["tutorial_done"] = bool(loaded_settings.get("tutorial_done", false))
+
+
+# Convierte a entero lo que venga del JSON (float, texto numérico); cualquier otra cosa es 0
+func _to_int(value) -> int:
+	if value is int or value is float:
+		return int(value)
+	if value is String and value.is_valid_int():
+		return value.to_int()
+	return 0
 
 
 func reset_progress() -> void:
