@@ -50,7 +50,7 @@ content_margin_bottom = 26.0
 shader = ExtResource("7_glow")
 shader_parameter/glow_color = Color(1, 0.86, 0.35, 1)
 shader_parameter/inner_radius = 0.37
-shader_parameter/outer_radius = 0.5
+shader_parameter/outer_radius = 0.46
 shader_parameter/pulse_speed = 3.0
 shader_parameter/min_intensity = 0.45
 
