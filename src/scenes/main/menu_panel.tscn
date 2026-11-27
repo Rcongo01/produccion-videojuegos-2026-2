@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://src/scenes/main/menu_panel.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://src/components/navigation/button_nav.tscn" id="2_nav"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/close.png" id="11_close"]
 [ext_resource type="Texture2D" path="res://src/assets/ui/icons/lunchbox.png" id="12_lunch"]
 [ext_resource type="Texture2D" path="res://src/assets/ui/avatars/zorro.png" id="13_avatar"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/camera.png" id="20_camera"]
 
 [sub_resource type="StyleBoxFlat" id="Bubble"]
 content_margin_left = 18.0
@@ -162,6 +163,13 @@ layout_mode = 2
 text = "Ganar estrellas: atrapa lo saludable"
 icon = ExtResource("7_star")
 target_scene = "res://src/scenes/plate_process/bonus_event.tscn"
+
+[node name="BtnCameras" parent="HBox/VBoxMenu" instance=ExtResource("2_nav")]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Cámaras del colegio"
+icon = ExtResource("20_camera")
+target_scene = "res://src/scenes/school_cameras/school_cameras.tscn"
 
 [node name="BtnAlbum" parent="HBox/VBoxMenu" instance=ExtResource("2_nav")]
 custom_minimum_size = Vector2(0, 52)
