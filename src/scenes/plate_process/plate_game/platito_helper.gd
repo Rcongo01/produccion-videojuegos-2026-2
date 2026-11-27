@@ -31,6 +31,8 @@ enum AgentState {
 @export var ray_length: float = 900.0
 # Zona de la mesa donde vuela: cubre todas las bandejas, sin entrar al panel de información
 @export var play_area: Rect2 = Rect2(60, 100, 790, 570)
+# Largo máximo del haz que se dibuja (el sensor real mide ray_length)
+@export var beam_max_length: float = 240.0
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var raycast: RayCast2D = $RayCast2D
@@ -58,6 +60,10 @@ func _ready() -> void:
 	energy_bar.value = energy
 	energy_fill.set_corner_radius_all(3)
 	energy_bar.add_theme_stylebox_override("fill", energy_fill)
+	var energy_bg := StyleBoxFlat.new()
+	energy_bg.bg_color = Color(0.06, 0.12, 0.1, 0.85)
+	energy_bg.set_corner_radius_all(3)
+	energy_bar.add_theme_stylebox_override("background", energy_bg)
 	update_energy_bar()
 	transition_state(AgentState.BUSCANDO)
 
@@ -122,8 +128,8 @@ func process_buscando(delta: float) -> void:
 	raycast.rotation = scan_angle
 	beam.rotation = scan_angle
 	var collider = raycast.get_collider()
-	beam.set_point_position(1, Vector2(
-		global_position.distance_to(raycast.get_collision_point()) if collider else ray_length * 0.35, 0.0))
+	var hit_distance: float = global_position.distance_to(raycast.get_collision_point()) if collider else ray_length
+	beam.set_point_position(1, Vector2(minf(hit_distance, beam_max_length), 0.0))
 	if collider is Node2D and is_valid_target(collider) and energy >= energy_cost:
 		target = collider
 		transition_state(AgentState.MOVIENDOSE)
