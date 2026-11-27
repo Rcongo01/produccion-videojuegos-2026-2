@@ -440,8 +440,8 @@ func evaluate_lunchbox(time_left: float = 0.0) -> Dictionary:
 		lines.append("¡Lonchera balanceada y sin ultraprocesados!")
 	# La rapidez solo premia una lonchera completa que cumple el pedido
 	var time_bonus := int(ceil(time_left)) if complete and met else 0
-	var points := lunchbox_total + (order.bonus_points if met else 0) + time_bonus
-	return {"points": points, "stars": stars, "met": met, "time_bonus": time_bonus,
+	var lunch_points := lunchbox_total + (order.bonus_points if met else 0) + time_bonus
+	return {"points": lunch_points, "stars": stars, "met": met, "time_bonus": time_bonus,
 		"unhealthy": unhealthy.size(), "lines": lines, "kid": order.kid_name if order else ""}
 
 

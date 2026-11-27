@@ -6,6 +6,8 @@
 extends Control
 
 const MENU_SCENE := "res://src/scenes/main/menu_panel.tscn"
+# Las funciones de validación son estáticas: se llaman desde el script, no desde el Autoload
+const GM := preload("res://src/core/global_manager.gd")
 const AVATAR_SIZE := 72
 
 @export var avatar_style: StyleBox
@@ -75,8 +77,8 @@ func _select_avatar(avatar: String, with_feedback: bool) -> void:
 
 # Retroalimentación mientras escribe (Lab 8): Nutri saluda y el botón se habilita solo con un nombre válido
 func _on_name_changed(text: String) -> void:
-	var clean := GlobalManager.sanitize_player_name(text)
-	var valid := GlobalManager.is_valid_player_name(text)
+	var clean := GM.sanitize_player_name(text)
+	var valid := GM.is_valid_player_name(text)
 	btn_start.disabled = not valid
 	if text.strip_edges().is_empty():
 		lbl_hint.text = "Solo letras, de 2 a 14."
