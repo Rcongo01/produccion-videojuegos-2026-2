@@ -420,7 +420,11 @@ func evaluate_lunchbox(time_left: float = 0.0) -> Dictionary:
 	var met := order != null and order_fulfilled(order)
 	var unhealthy: Array = items.filter(func(i: IngredientData) -> bool: return not i.healthy)
 	var complete := is_lunchbox_complete()
-	var stars := 1
+	# Las 3 estrellas que explica la misión: completa / cumple el pedido / sin ultraprocesados.
+	# Lab 10 (Issue #3): antes la lonchera ganaba 1 estrella solo por entregarse, aunque estuviera vacía.
+	var stars := 0
+	if complete:
+		stars += 1
 	if met:
 		stars += 1
 	if complete and unhealthy.is_empty():
