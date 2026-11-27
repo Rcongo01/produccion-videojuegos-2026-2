@@ -1,0 +1,265 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/scenes/school_cameras/school_cameras.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://src/scenes/school_cameras/assets/backgrounds/cocina.jpg" id="2_cocina"]
+[ext_resource type="Texture2D" path="res://src/scenes/school_cameras/assets/backgrounds/comedor.jpg" id="3_comedor"]
+[ext_resource type="Texture2D" path="res://src/scenes/school_cameras/assets/backgrounds/huerta.jpg" id="4_huerta"]
+[ext_resource type="Shader" path="res://src/shaders/monitor.gdshader" id="5_monitor"]
+[ext_resource type="Theme" path="res://src/assets/ui/ui_theme.tres" id="th_ui"]
+[ext_resource type="PackedScene" path="res://src/components/navigation/button_nav.tscn" id="6_nav"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/back.png" id="ic_back"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/camera.png" id="ic_camera"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/play.png" id="ic_play"]
+[ext_resource type="Texture2D" path="res://src/assets/ui/icons/check.png" id="ic_check"]
+[ext_resource type="Texture2D" path="res://src/scenes/plate_process/assets/mission/trophy.png" id="tx_trophy"]
+
+[sub_resource type="ShaderMaterial" id="Mat_monitor"]
+shader = ExtResource("5_monitor")
+shader_parameter/tint = Color(0.05, 0.12, 0.1, 1)
+shader_parameter/vignette = 0.55
+shader_parameter/line_count = 180.0
+shader_parameter/line_strength = 0.06
+shader_parameter/static_amount = 0.0
+
+[sub_resource type="ButtonGroup" id="Group_cams"]
+
+[node name="SchoolCameras" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="RoomA" type="Sprite2D" parent="."]
+position = Vector2(960, 480)
+texture = ExtResource("2_cocina")
+
+[node name="CameraA" type="Camera2D" parent="RoomA"]
+
+[node name="RoomB" type="Sprite2D" parent="."]
+position = Vector2(3280, 480)
+texture = ExtResource("3_comedor")
+
+[node name="CameraB" type="Camera2D" parent="RoomB"]
+enabled = false
+
+[node name="RoomC" type="Sprite2D" parent="."]
+position = Vector2(5600, 480)
+texture = ExtResource("4_huerta")
+
+[node name="CameraC" type="Camera2D" parent="RoomC"]
+enabled = false
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Monitor" type="ColorRect" parent="UI"]
+material = SubResource("Mat_monitor")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+theme = ExtResource("th_ui")
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 600.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="BtnBack" parent="UI/TopBar" instance=ExtResource("6_nav")]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+theme_type_variation = &"SecondaryButton"
+text = "Salir"
+icon = ExtResource("ic_back")
+target_scene = "res://src/scenes/main/menu_panel.tscn"
+discard_previous = true
+
+[node name="CamInfo" type="PanelContainer" parent="UI"]
+theme = ExtResource("th_ui")
+offset_left = 140.0
+offset_top = 14.0
+offset_right = 560.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_type_variation = &"PopupOverlay"
+
+[node name="LblRec" type="Label" parent="UI/CamInfo"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "  ● REC"
+
+[node name="LblCam" type="Label" parent="UI/CamInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "CAM 01 · Cocina del colegio"
+horizontal_alignment = 2
+
+[node name="Stats" type="VBoxContainer" parent="UI"]
+theme = ExtResource("th_ui")
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 12.0
+offset_right = -20.0
+offset_bottom = 76.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="LblFound" type="Label" parent="UI/Stats"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "Encontrados: 0 / 9"
+horizontal_alignment = 2
+
+[node name="LblTime" type="Label" parent="UI/Stats"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.12, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Tiempo: 0:00"
+horizontal_alignment = 2
+
+[node name="Message" type="PanelContainer" parent="UI"]
+theme = ExtResource("th_ui")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 80.0
+offset_right = 330.0
+offset_bottom = 130.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"PopupOverlay"
+
+[node name="LblMessage" type="Label" parent="UI/Message"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_font_sizes/font_size = 19
+text = "Busca los alimentos saludables"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cameras" type="HBoxContainer" parent="UI"]
+theme = ExtResource("th_ui")
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -84.0
+offset_right = 450.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BtnCameraA" type="Button" parent="UI/Cameras"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("Group_cams")
+text = "CAM 01"
+icon = ExtResource("ic_camera")
+
+[node name="BtnCameraB" type="Button" parent="UI/Cameras"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+button_group = SubResource("Group_cams")
+text = "CAM 02"
+icon = ExtResource("ic_camera")
+
+[node name="BtnCameraC" type="Button" parent="UI/Cameras"]
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+button_group = SubResource("Group_cams")
+text = "CAM 03"
+icon = ExtResource("ic_camera")
+
+[node name="ResultPopup" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("th_ui")
+theme_type_variation = &"PopupOverlay"
+
+[node name="Center" type="CenterContainer" parent="UI/ResultPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="UI/ResultPopup/Center"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_type_variation = &"PopupCard"
+
+[node name="VBox" type="VBoxContainer" parent="UI/ResultPopup/Center/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="UI/ResultPopup/Center/Card/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture = ExtResource("tx_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblTitle" type="Label" parent="UI/ResultPopup/Center/Card/VBox"]
+layout_mode = 2
+theme_type_variation = &"PopupTitle"
+text = "¡Encontraste todo!"
+horizontal_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="UI/ResultPopup/Center/Card/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="LblText" type="Label" parent="UI/ResultPopup/Center/Card/VBox"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_type_variation = &"PopupText"
+text = "Resultado"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HBoxButtons" type="HBoxContainer" parent="UI/ResultPopup/Center/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnAgain" type="Button" parent="UI/ResultPopup/Center/Card/VBox/HBoxButtons"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SecondaryButton"
+text = "Jugar otra vez"
+icon = ExtResource("ic_play")
+
+[node name="BtnMenu" parent="UI/ResultPopup/Center/Card/VBox/HBoxButtons" instance=ExtResource("6_nav")]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Menú"
+icon = ExtResource("ic_check")
+target_scene = "res://src/scenes/main/menu_panel.tscn"
+discard_previous = true
