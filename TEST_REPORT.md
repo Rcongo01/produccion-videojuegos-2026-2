@@ -1,0 +1,53 @@
+# Informe de pruebas · Guía 10
+
+* **Proyecto:** Mi Plato Saludable · Godot 4.7.2 · GdUnit4 6.2.2
+* **Fecha:** 2026-10-29
+* **Ejecución:** panel **GdUnit** del editor (*Run All Tests*) o por consola:
+
+```bash
+godot --path . -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests -c
+```
+
+## Resumen
+
+| Ejecución | Casos | Pasan | Fallan | Errores | Evidencia |
+|---|---|---|---|---|---|
+| 1 · Antes de corregir | 49 | 45 | 1 | 3 | `doc/qa/gdunit_ejecucion_1_antes.txt` |
+| 2 · Después de corregir | 49 | **49** | 0 | 0 | `doc/qa/gdunit_ejecucion_2_despues.txt` |
+
+## Suites
+
+| Suite | Tipo | Casos | Qué prueba |
+|---|---|---|---|
+| `tests/test_global_manager.gd` | Unitaria (UNI) | 11 | Mejor estrella (`get_best_bonus`, equivalente a `get_best_coupon`), caso límite subtotal = mínimo, reglas del plato, guardado y carga, archivos dañados |
+| `tests/test_player_name.gd` | Unitaria | 9 | Validación del nombre: espacios, números, tildes y ñ, máximo 14 letras, avatar desconocido |
+| `tests/test_lunchbox_rules.gd` | Unitaria | 18 | Catálogos (Resources), total, reglas de pedidos, estrellas, misión por días, diploma |
+| `tests/test_food_item_fsm.gd` | Unitaria | 6 | Transiciones permitidas y prohibidas de la máquina de estados del alimento |
+| `tests/test_eventbus_integration.gd` | Integración (INT) | 4 | `bonus_obtained`, `ingredient_selected` → `lunchbox_total_changed`, `food_placed` → `placement_evaluated` |
+| `tests/test_system_flow.gd` | Sistema (SIS) | 1 | Minijuego → estrella guardada → reabrir → Lonchera Express → resumen consume la estrella |
+
+## Casos de la guía
+
+| ID | Caso | Prueba | Resultado |
+|---|---|---|---|
+| UNI-01 | La mejor estrella válida se elige y una que exige más puntos se descarta | `test_selects_highest_value_bonus` | ✅ |
+| UNI-02 | Sin estrellas válidas devuelve vacío | `test_returns_empty_when_no_bonus_valid` | ✅ |
+| UNI-03 | Caso límite: subtotal igual al mínimo | `test_bonus_applies_when_subtotal_equals_minimum` | ✅ |
+| INT-01 | El minijuego emite `bonus_obtained` y el `GlobalManager` la guarda | `test_bonus_obtained_is_registered_and_saved` | ✅ |
+| SIS-01 | Ganar → guardar → reabrir → usar la estrella | `test_minigame_star_is_saved_reloaded_and_consumed` | ✅ |
+
+## Aislamiento
+
+* Las pruebas unitarias crean su propio `GlobalManager` con `.new()` (no corre `_ready`).
+* Ninguna prueba escribe en `user://save_data.json`: cada suite usa su propio `save_path` y lo borra en `after_test()`.
+* Las de integración guardan y restauran el estado del Autoload.
+* `auto_free()` libera los nodos: **0 orphans**.
+
+## Pruebas manuales (complemento)
+
+| Prueba | Resultado |
+|---|---|
+| Primera vez: pide nombre y avatar; "1234" deshabilita *¡A jugar!* | ✅ |
+| Día 1 superado desbloquea el Día 2; Día 3 entrega el diploma | ✅ |
+| *Borrar progreso* vuelve a la bienvenida | ✅ |
+| Exportación Web sigue funcionando (las pruebas y GdUnit4 se excluyen) | ✅ |

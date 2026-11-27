@@ -4,3 +4,5 @@
 *.translation
 # Excluir exportaciones generadas (build Web)
 build/
+# Lab 10: reportes que genera GdUnit4 al ejecutar las pruebas
+reports/

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelDatabase" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/data/level_database.gd" id="1_db"]
+[ext_resource type="Script" path="res://src/data/level_data.gd" id="2_level"]
+[ext_resource type="Resource" path="res://src/data/levels/level_1.tres" id="3_l1"]
+[ext_resource type="Resource" path="res://src/data/levels/level_2.tres" id="4_l2"]
+[ext_resource type="Resource" path="res://src/data/levels/level_3.tres" id="5_l3"]
+
+[resource]
+script = ExtResource("1_db")
+levels = Array[ExtResource("2_level")]([ExtResource("3_l1"), ExtResource("4_l2"), ExtResource("5_l3")])

@@ -2,6 +2,7 @@
 # Lab 4: la preferencia de pistas vive en GlobalManager (vía EventBus).
 # Lab 7: la preferencia se guarda en disco y se puede borrar el progreso (doble toque para confirmar).
 # Lab 8: opción para activar o desactivar los sonidos; el ícono de papelera refuerza "eliminar".
+# Lab 10: borrar el progreso también olvida al jugador, así que se vuelve a la bienvenida.
 extends Control
 
 @onready var chk_pistas: CheckButton = $Card/VBox/ChkPistas
@@ -34,4 +35,7 @@ func _on_reset_pressed() -> void:
 	reset_armed = false
 	btn_reset.text = "Borrar mi progreso guardado"
 	btn_reset.disabled = true
-	lbl_reset.text = "Progreso borrado: récord, estrellas y grupos descubiertos."
+	lbl_reset.text = "Progreso borrado: nombre, récord, estrellas, misión y grupos."
+	await get_tree().create_timer(1.8).timeout
+	if is_inside_tree():
+		EventBus.navigation_requested.emit("res://src/scenes/welcome/welcome_panel.tscn", true)

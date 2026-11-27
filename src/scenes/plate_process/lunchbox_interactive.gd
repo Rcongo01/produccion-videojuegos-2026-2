@@ -3,6 +3,7 @@
 # Llegan niños con un pedido; el jugador arma una lonchera de 4 compartimentos antes de que se
 # acabe el tiempo. La lista NO está hecha a mano: se genera un botón por cada IngredientData del
 # catálogo (GlobalManager.ingredients) que corresponde al compartimento elegido.
+# Lab 10: la ronda es un "día" de la misión: se muestra la meta de estrellas y el progreso.
 extends Control
 
 const BUTTON_HEIGHT := 64
@@ -41,6 +42,10 @@ const KIND_TITLES := {
 @onready var popup_points: Label = $ResultPopup/Center/Card/VBox/LblPoints
 @onready var popup_feedback: Label = $ResultPopup/Center/Card/VBox/LblFeedback
 @onready var btn_next: Button = $ResultPopup/Center/Card/VBox/BtnNext
+@onready var lbl_title: Label = $Card/VBoxContainer/LblTitle
+@onready var goal_bar: ProgressBar = $Card/VBoxContainer/GoalRow/GoalBar
+@onready var lbl_goal: Label = $Card/VBoxContainer/GoalRow/LblGoal
+@onready var popup_goal: Label = $ResultPopup/Center/Card/VBox/LblGoal
 
 var delivering: bool = false
 var fill_style: StyleBoxFlat
@@ -50,8 +55,11 @@ var low_time_tween: Tween
 func _ready() -> void:
 	# Reto 4: si el niño sale al menú y vuelve, el pedido y la lonchera siguen como los dejó
 	if not GlobalManager.is_lunch_round_active():
-		GlobalManager.start_lunch_round()
+		GlobalManager.start_lunch_round(GlobalManager.current_level())
 		composition.clear_view()
+	var goal_fill: StyleBoxFlat = goal_bar.get_theme_stylebox("fill").duplicate()
+	goal_fill.bg_color = Color(0.95, 0.76, 0.31)
+	goal_bar.add_theme_stylebox_override("fill", goal_fill)
 	fill_style = time_bar.get_theme_stylebox("fill").duplicate()
 	time_bar.add_theme_stylebox_override("fill", fill_style)
 	composition.slot_selected.connect(_on_slot_selected)
@@ -157,6 +165,9 @@ func _show_order() -> void:
 	avatar.texture = order.avatar
 	lbl_order_title.text = "Pedido %d de %d · %s" % [GlobalManager.lunch_round["index"] + 1,
 		GlobalManager.lunch_round["orders"].size(), order.kid_name]
+	var level := GlobalManager.current_level()
+	lbl_title.text = ("Día %d · %s" % [level.number, level.title.split("·")[-1].strip_edges()]) if level else "Lonchera Express"
+	_update_goal()
 	lbl_request.text = "«%s»" % order.request
 	time_bar.max_value = order.time_limit
 	_update_time()
@@ -184,6 +195,18 @@ func _update_time() -> void:
 		lbl_time.scale = Vector2.ONE
 
 
+# Lab 10: progreso hacia la meta del día
+func _update_goal() -> void:
+	var level := GlobalManager.current_level()
+	if level == null:
+		return
+	var stars := GlobalManager.lunch_round_stars()
+	goal_bar.max_value = level.stars_goal
+	goal_bar.value = min(stars, level.stars_goal)
+	lbl_goal.text = "%d / %d" % [stars, level.stars_goal]
+	lbl_goal.add_theme_color_override("font_color", Color(0.6, 0.95, 0.5) if stars >= level.stars_goal else Color.WHITE)
+
+
 # --- Entrega -----------------------------------------------------------------------------
 func _deliver() -> void:
 	if delivering or not GlobalManager.is_lunch_round_active():
@@ -197,7 +220,7 @@ func _deliver() -> void:
 func _show_result(order: OrderData, result: Dictionary) -> void:
 	popup_avatar.texture = order.avatar
 	var stars: int = result["stars"]
-	popup_title.text = ("¡Gracias, %s!" if stars >= 2 else "%s esperaba otra cosa") % order.kid_name
+	popup_title.text = ("¡Gracias, %s!" % GlobalManager.display_name()) if stars >= 2 else ("%s esperaba otra cosa" % order.kid_name)
 	var detail := ""
 	if result["met"]:
 		detail += "pedido cumplido +%d" % order.bonus_points
@@ -205,6 +228,21 @@ func _show_result(order: OrderData, result: Dictionary) -> void:
 		detail += ("  ·  " if detail != "" else "") + "rapidez +%d" % result["time_bonus"]
 	popup_points.text = "+%d puntos" % result["points"] + ("\n(%s)" % detail if detail != "" else "")
 	popup_feedback.text = "\n".join(result["lines"])
+	_update_goal()
+	var level := GlobalManager.current_level()
+	if level != null:
+		var missing := GlobalManager.lunch_stars_missing()
+		var stars_left: int = (GlobalManager.lunch_round["orders"].size() - GlobalManager.lunch_round["index"]) * 3
+		if missing == 0:
+			popup_goal.text = "¡Meta del día alcanzada! (%d / %d estrellas)" % [GlobalManager.lunch_round_stars(), level.stars_goal]
+			popup_goal.add_theme_color_override("font_color", Color(0.18, 0.49, 0.2))
+		elif missing > stars_left:
+			popup_goal.text = "Meta del día: %d / %d. Ya no alcanza: termina y vuelve a intentarlo." % [GlobalManager.lunch_round_stars(), level.stars_goal]
+			popup_goal.add_theme_color_override("font_color", Color(0.75, 0.25, 0.2))
+		else:
+			popup_goal.text = "Meta del día: %d / %d estrellas. Te faltan %d." % [GlobalManager.lunch_round_stars(), level.stars_goal, missing]
+			popup_goal.add_theme_color_override("font_color", Color(0.55, 0.4, 0.05))
+	popup_goal.visible = level != null
 	btn_next.text = "Siguiente niño" if GlobalManager.is_lunch_round_active() else "Ver resultados"
 	for star in popup_stars:
 		star.texture = STAR_EMPTY

@@ -23,6 +23,9 @@ signal tutorial_completed()
 signal ingredient_selected(ingredient_id: String, slot: int)
 signal lunchbox_total_changed(new_total: int)
 
+# Lab 10: el jugador escribió su nombre o cambió de avatar
+signal player_changed(player_name: String, avatar: String)
+
 # Resultados del GlobalManager -> interfaz
 signal food_changed(food_id: String)
 signal placement_evaluated(food_id: String, group_id: String, correct: bool)

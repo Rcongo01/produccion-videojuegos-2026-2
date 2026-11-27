@@ -183,3 +183,35 @@ Se realizó una evaluación de la experiencia de usuario y se aplicaron mejoras 
 ### Estado Final
 
 Se implementó una interfaz dinámica para seleccionar alimentos y modificar visualmente la composición de una lonchera, convertida en el juego de pedidos Lonchera Express.
+
+## [2026-10-29] - Laboratorio 10: Depuración, Pruebas Unitarias y Aseguramiento de Calidad
+
+### Actividades Realizadas
+
+* Se agregó la **bienvenida**: nombre validado (`sanitize_player_name`, `is_valid_player_name`) y avatar; el juego se personaliza con `display_name()`.
+* Se convirtió Lonchera Express en una **misión de 3 días** con `LevelData`, meta de estrellas visible, desbloqueo de días, récord por día y **diploma**.
+* Se instaló **GdUnit4 6.2.2** y se escribieron **49 pruebas**: 44 unitarias, 4 de integración y 1 de sistema (`TEST_REPORT.md`).
+* La primera ejecución dio **45/49**: las 4 fallas eran defectos reales (#1 a #4). Se depuraron con el depurador de consola (`-d -b`, `bt`, `lv`, `p`, `n`) y se documentaron en `doc/qa/`.
+* Cada defecto se corrigió en su propio commit; la segunda ejecución dio **49/49**.
+* Se corrigieron dos advertencias del compilador (variable que ocultaba una propiedad y funciones estáticas llamadas desde una instancia).
+* Se escribieron `registro_depuracion.md`, `BACKLOG.md`, `doc/qa/issues_github.md` y el ADR-008.
+
+### Desafíos y Soluciones
+
+* **Desafío:** las pruebas borraban el progreso real del jugador.
+* **Solución:** `save_path` configurable; cada suite usa su propio archivo y lo elimina en `after_test()`.
+* **Desafío:** `assert_object` no acepta diccionarios.
+* **Solución:** usar `assert_dict` para los diccionarios de estrellas.
+* **Desafío:** el error de la lonchera vacía no mostraba ningún mensaje.
+* **Solución:** escribir primero la prueba con el valor esperado y seguir el valor de `stars` línea a línea con `n` y `p`.
+
+### Retrospectiva
+
+* **Qué funcionó:** escribir la prueba antes de corregir; la prueba fallida es la evidencia del bug y después impide que vuelva.
+* **Qué mejorar:** las pruebas de escena dependen de rutas de nodos; conviene exponer funciones en vez de buscar nodos por ruta.
+* **Siguiente paso:** ayudante autónomo, shaders, cámaras y exportación (Guías 11 a 14).
+
+### Estado Final
+
+El juego tiene un objetivo claro, se personaliza con el nombre del niño y cuenta con 49 pruebas automatizadas en verde (versión `v0.9.0-beta`).
+

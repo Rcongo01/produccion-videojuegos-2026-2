@@ -174,14 +174,28 @@ var lunchbox_selection: Dictionary = {
 }
 var lunchbox_total: int = 0
 # Ronda de pedidos en curso (temporal): pedidos, índice, tiempo restante y resultados
-var lunch_round: Dictionary = {"orders": [], "index": 0, "time_left": 0.0, "results": [], "total": 0}
+var lunch_round: Dictionary = {"orders": [], "index": 0, "time_left": 0.0, "results": [], "total": 0, "level": null}
 # Persistente: mejor puntaje de una ronda de Lonchera Express
 var lunch_best: int = 0
+
+# --- Lab 10: jugador y misión de Lonchera Express ----------------------------------------
+const PLAYER_NAME_MAX := 14
+const PLAYER_NAME_MIN := 2
+const AVATARS: Array[String] = ["zorro", "panda", "tigre", "rana", "koala", "leon", "conejo", "perro"]
+# Persistente: quién juega (se pide al iniciar por primera vez)
+var player_name: String = ""
+var player_avatar: String = "zorro"
+# Días de la misión, también como Resources
+var level_database: LevelDatabase = preload("res://src/data/level_database.tres")
+# Persistente: mejores estrellas por día ({"1": 7, "2": 9})
+var levels_best: Dictionary = {}
 
 # --- Lab 7: persistencia ----------------------------------------------------------------
 # Estado TEMPORAL: la ronda en curso (selection, round_deck, current_score). Se pierde al cerrar.
 # Estado PERSISTENTE: progreso del jugador. Se guarda en user:// (en Web, IndexedDB).
 const SAVE_PATH := "user://save_data.json"
+# Lab 10: ruta configurable para que las pruebas automatizadas no toquen el progreso real
+var save_path: String = SAVE_PATH
 var best_score: int = 0
 var groups_learned: Array[String] = []
 
@@ -347,12 +361,29 @@ func reset_lunchbox() -> void:
 
 
 # --- Lonchera Express: ronda de pedidos ---------------------------------------------------
-func start_lunch_round() -> void:
+# Lab 10: la ronda pertenece a un día de la misión (cantidad de niños, tiempo y meta de estrellas)
+func start_lunch_round(level: LevelData = null) -> void:
+	if level == null:
+		level = get_level(1)
 	var pool: Array = order_database.orders.duplicate()
 	pool.shuffle()
-	lunch_round = {"orders": pool.slice(0, LUNCH_ORDERS_PER_ROUND), "index": 0, "time_left": 0.0, "results": [], "total": 0}
+	var count: int = level.orders_count if level else LUNCH_ORDERS_PER_ROUND
+	lunch_round = {"orders": pool.slice(0, count), "index": 0, "time_left": 0.0, "results": [], "total": 0, "level": level}
 	reset_lunchbox()
-	lunch_round["time_left"] = float(current_order().time_limit)
+	lunch_round["time_left"] = float(order_time_limit())
+
+
+func current_level() -> LevelData:
+	return lunch_round.get("level")
+
+
+# El tiempo lo define el día; si no hay día, el del pedido
+func order_time_limit() -> int:
+	var level := current_level()
+	if level != null:
+		return level.time_limit
+	var order := current_order()
+	return order.time_limit if order else 45
 
 
 func is_lunch_round_active() -> bool:
@@ -389,7 +420,11 @@ func evaluate_lunchbox(time_left: float = 0.0) -> Dictionary:
 	var met := order != null and order_fulfilled(order)
 	var unhealthy: Array = items.filter(func(i: IngredientData) -> bool: return not i.healthy)
 	var complete := is_lunchbox_complete()
-	var stars := 1
+	# Las 3 estrellas que explica la misión: completa / cumple el pedido / sin ultraprocesados.
+	# Lab 10 (Issue #3): antes la lonchera ganaba 1 estrella solo por entregarse, aunque estuviera vacía.
+	var stars := 0
+	if complete:
+		stars += 1
 	if met:
 		stars += 1
 	if complete and unhealthy.is_empty():
@@ -405,8 +440,8 @@ func evaluate_lunchbox(time_left: float = 0.0) -> Dictionary:
 		lines.append("¡Lonchera balanceada y sin ultraprocesados!")
 	# La rapidez solo premia una lonchera completa que cumple el pedido
 	var time_bonus := int(ceil(time_left)) if complete and met else 0
-	var points := lunchbox_total + (order.bonus_points if met else 0) + time_bonus
-	return {"points": points, "stars": stars, "met": met, "time_bonus": time_bonus,
+	var lunch_points := lunchbox_total + (order.bonus_points if met else 0) + time_bonus
+	return {"points": lunch_points, "stars": stars, "met": met, "time_bonus": time_bonus,
 		"unhealthy": unhealthy.size(), "lines": lines, "kid": order.kid_name if order else ""}
 
 
@@ -419,7 +454,7 @@ func deliver_lunchbox(time_left: float) -> Dictionary:
 	lunch_round["index"] += 1
 	reset_lunchbox()
 	if is_lunch_round_active():
-		lunch_round["time_left"] = float(current_order().time_limit)
+		lunch_round["time_left"] = float(order_time_limit())
 	return result
 
 
@@ -437,6 +472,114 @@ func register_lunch_score(final_points: int) -> bool:
 		save_progress()
 		return true
 	return false
+
+
+# --- Lab 10: misión por días -------------------------------------------------------------
+func get_level(number: int) -> LevelData:
+	for level in level_database.levels:
+		if level.number == number:
+			return level
+	return null
+
+
+func level_best_stars(number: int) -> int:
+	return int(levels_best.get(str(number), 0))
+
+
+func is_level_passed(number: int) -> bool:
+	var level := get_level(number)
+	return level != null and level_best_stars(number) >= level.stars_goal
+
+
+# El día 1 siempre está abierto; los demás se abren al superar el anterior
+func is_level_unlocked(number: int) -> bool:
+	return number <= 1 or is_level_passed(number - 1)
+
+
+func last_level_number() -> int:
+	var last := 0
+	for level in level_database.levels:
+		last = max(last, level.number)
+	return last
+
+
+func has_diploma() -> bool:
+	return last_level_number() > 0 and is_level_passed(last_level_number())
+
+
+func total_mission_stars() -> int:
+	var total := 0
+	for key in levels_best:
+		total += int(levels_best[key])
+	return total
+
+
+# Al terminar la ronda: ¿se alcanzó la meta? Guarda el mejor resultado y avisa qué se desbloqueó
+func complete_lunch_level() -> Dictionary:
+	var level := current_level()
+	var stars := lunch_round_stars()
+	if level == null:
+		return {"passed": false, "stars": stars, "goal": 0, "unlocked": 0, "diploma": false}
+	var had_diploma := has_diploma()
+	var was_unlocked := is_level_unlocked(level.number + 1)
+	if stars > level_best_stars(level.number):
+		levels_best[str(level.number)] = stars
+		save_progress()
+	var passed := stars >= level.stars_goal
+	var unlocked := level.number + 1 if passed and not was_unlocked and get_level(level.number + 1) != null else 0
+	return {"passed": passed, "stars": stars, "goal": level.stars_goal, "unlocked": unlocked,
+		"diploma": has_diploma() and not had_diploma}
+
+
+# Estrellas que faltan para la meta del día en curso (0 si ya se alcanzó)
+func lunch_stars_missing() -> int:
+	var level := current_level()
+	return max(level.stars_goal - lunch_round_stars(), 0) if level else 0
+
+
+# --- Lab 10: jugador ----------------------------------------------------------------------
+# Limpia lo que escribe el niño: solo letras y espacios, sin espacios dobles, máximo 14 letras,
+# primera letra en mayúscula. Es una función pura para poder probarla con GdUnit4.
+static func sanitize_player_name(raw: String) -> String:
+	var clean := ""
+	for ch in raw.strip_edges():
+		var is_letter := ch.to_upper() != ch.to_lower() or ch in "ñÑáéíóúÁÉÍÓÚüÜ"
+		if is_letter:
+			clean += ch
+		elif ch == " " and not clean.ends_with(" ") and clean != "":
+			clean += " "
+	clean = clean.strip_edges().substr(0, PLAYER_NAME_MAX).strip_edges()
+	if clean.is_empty():
+		return ""
+	return clean.substr(0, 1).to_upper() + clean.substr(1)
+
+
+static func is_valid_player_name(raw: String) -> bool:
+	return sanitize_player_name(raw).length() >= PLAYER_NAME_MIN
+
+
+func set_player(raw_name: String, avatar: String) -> bool:
+	if not is_valid_player_name(raw_name):
+		return false
+	player_name = sanitize_player_name(raw_name)
+	player_avatar = avatar if avatar in AVATARS else AVATARS[0]
+	save_progress()
+	EventBus.player_changed.emit(player_name, player_avatar)
+	return true
+
+
+func has_player() -> bool:
+	return player_name != ""
+
+
+# Nombre para los mensajes: si todavía no hay jugador se usa "amigo"
+func display_name() -> String:
+	return player_name if has_player() else "amigo"
+
+
+func avatar_texture(avatar: String = "") -> Texture2D:
+	var id := avatar if avatar != "" else player_avatar
+	return load("res://src/assets/ui/avatars/%s.png" % id)
 
 
 func group_message(group_id: String) -> String:
@@ -489,14 +632,17 @@ func current_score_after_correct() -> int:
 
 func save_progress() -> void:
 	var save_data := {
-		"version": 1,
+		"version": 2,
+		"player_name": player_name,
+		"player_avatar": player_avatar,
+		"levels_best": levels_best,
 		"bonuses": bonuses,
 		"best_score": best_score,
 		"lunch_best": lunch_best,
 		"groups_learned": groups_learned,
 		"settings": settings,
 	}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file == null:
 		printerr("No fue posible guardar el progreso: ", FileAccess.get_open_error())
 		return
@@ -504,9 +650,9 @@ func save_progress() -> void:
 
 
 func load_progress() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var file := FileAccess.open(save_path, FileAccess.READ)
 	if file == null:
 		printerr("No fue posible cargar el progreso.")
 		return
@@ -516,18 +662,42 @@ func load_progress() -> void:
 		return
 	# JSON convierte los enteros en float: se normalizan al cargarlos.
 	# Se usa assign() porque un Array genérico no puede asignarse a un Array tipado.
+	# Lab 10 (Issue #1 y #2): cada campo se valida por separado. Un campo dañado se ignora
+	# sin interrumpir la carga del resto (antes un "null" detenía la función y se perdía el récord).
 	bonuses.clear()
-	for bonus in data.get("bonuses", []):
-		if bonus is Dictionary and bonus.has("value") and bonus.has("minimum_score"):
-			bonuses.append({"value": int(bonus["value"]), "minimum_score": int(bonus["minimum_score"])})
-	best_score = int(data.get("best_score", 0))
-	lunch_best = int(data.get("lunch_best", 0))
-	groups_learned.assign(data.get("groups_learned", []).filter(func(g) -> bool: return groups.has(g)))
+	var loaded_bonuses = data.get("bonuses", [])
+	if loaded_bonuses is Array:
+		for bonus in loaded_bonuses:
+			if bonus is Dictionary and bonus.has("value") and bonus.has("minimum_score"):
+				bonuses.append({"value": int(bonus["value"]), "minimum_score": int(bonus["minimum_score"])})
+	best_score = _to_int(data.get("best_score", 0))
+	lunch_best = _to_int(data.get("lunch_best", 0))
+	# Lab 10: jugador y misión (se validan los tipos por si el archivo fue editado a mano)
+	var loaded_name = data.get("player_name", "")
+	player_name = sanitize_player_name(loaded_name) if loaded_name is String else ""
+	var loaded_avatar = data.get("player_avatar", AVATARS[0])
+	player_avatar = loaded_avatar if loaded_avatar in AVATARS else AVATARS[0]
+	levels_best.clear()
+	var loaded_levels = data.get("levels_best", {})
+	if loaded_levels is Dictionary:
+		for key in loaded_levels:
+			levels_best[str(key)] = _to_int(loaded_levels[key])
+	var loaded_groups = data.get("groups_learned", [])
+	groups_learned.assign(loaded_groups.filter(func(g) -> bool: return g is String and groups.has(g)) if loaded_groups is Array else [])
 	var loaded_settings = data.get("settings", {})
 	if loaded_settings is Dictionary:
 		settings["show_hints"] = bool(loaded_settings.get("show_hints", true))
 		settings["sound_enabled"] = bool(loaded_settings.get("sound_enabled", true))
 		settings["tutorial_done"] = bool(loaded_settings.get("tutorial_done", false))
+
+
+# Convierte a entero lo que venga del JSON (float, texto numérico); cualquier otra cosa es 0
+func _to_int(value) -> int:
+	if value is int or value is float:
+		return int(value)
+	if value is String and value.is_valid_int():
+		return value.to_int()
+	return 0
 
 
 func reset_progress() -> void:
@@ -536,4 +706,9 @@ func reset_progress() -> void:
 	lunch_best = 0
 	groups_learned.clear()
 	settings["tutorial_done"] = false  # Lab 8: un nuevo jugador vuelve a ver la mano guía
+	# Lab 10: "otro niño va a usar el dispositivo": se olvida quién jugaba y su misión
+	player_name = ""
+	player_avatar = AVATARS[0]
+	levels_best.clear()
+	lunch_round = {"orders": [], "index": 0, "time_left": 0.0, "results": [], "total": 0, "level": null}
 	save_progress()

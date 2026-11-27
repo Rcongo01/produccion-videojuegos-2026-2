@@ -42,6 +42,15 @@ theme_override_font_sizes/font_size = 30
 text = "Resultados de Lonchera Express"
 horizontal_alignment = 1
 
+[node name="LblGoalResult" type="Label" parent="Card/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.95, 0.5, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="HBox" type="HBoxContainer" parent="Card/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -97,9 +106,9 @@ custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"SecondaryButton"
-text = "Jugar otra ronda"
+text = "Volver a la misión"
 icon = ExtResource("7_play")
-target_scene = "res://src/scenes/plate_process/lunchbox_interactive.tscn"
+target_scene = "res://src/scenes/plate_process/lunchbox_levels.tscn"
 discard_previous = true
 
 [node name="BtnConfirm" type="Button" parent="Card/VBoxContainer/HBoxButtons"]
@@ -107,7 +116,7 @@ custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 22
-text = "Confirmar ronda"
+text = "Guardar resultado"
 icon = ExtResource("4_check")
 
 [node name="LunchboxSuccessPopup" type="Panel" parent="."]
@@ -172,5 +181,5 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Continuar"
 icon = ExtResource("4_check")
-target_scene = "res://src/scenes/main/menu_panel.tscn"
+target_scene = "res://src/scenes/plate_process/lunchbox_levels.tscn"
 discard_previous = true
