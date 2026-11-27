@@ -1,0 +1,221 @@
+ERROR: The remote port number must be between 1 and 65535 (inclusive).
+ERROR: Remote Debugger: Unable to connect to host '127.0.0.1:0'.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+[2J[H
+--------------------------------------------------------------------------------------------------
+GdUnit4 Comandline Tool
+--------------------------------------------------------------------------------------------------
+Disabled fail fast!
+Scanning for test suites in: res://tests
+Installing GdUnit4 session system hooks.
+Session hook 'GdUnitHtmlTestReporter' installed.
+Session hook 'GdUnitXMLTestReporter' installed.
+Run Test Suite: res://tests/test_food_item_fsm.gd
+  res://tests/test_food_item_fsm.gd > test_starts_appearing STARTED
+  res://tests/test_food_item_fsm.gd > test_starts_appearing PASSED 9ms
+
+  res://tests/test_food_item_fsm.gd > test_full_happy_path STARTED
+  res://tests/test_food_item_fsm.gd > test_full_happy_path PASSED 6ms
+
+  res://tests/test_food_item_fsm.gd > test_cannot_skip_dragging STARTED
+  res://tests/test_food_item_fsm.gd > test_cannot_skip_dragging PASSED 6ms
+
+  res://tests/test_food_item_fsm.gd > test_placed_is_final STARTED
+  res://tests/test_food_item_fsm.gd > test_placed_is_final PASSED 5ms
+
+  res://tests/test_food_item_fsm.gd > test_rejected_returns_to_available STARTED
+  res://tests/test_food_item_fsm.gd > test_rejected_returns_to_available PASSED 6ms
+
+  res://tests/test_food_item_fsm.gd > test_state_changed_signal_reports_transition STARTED
+  res://tests/test_food_item_fsm.gd > test_state_changed_signal_reports_transition PASSED 5ms
+
+Statistics: 6 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 64ms
+
+Run Test Suite: res://tests/test_system_flow.gd
+  res://tests/test_system_flow.gd > test_minigame_star_is_saved_reloaded_and_consumed STARTED
+  res://tests/test_system_flow.gd > test_minigame_star_is_saved_reloaded_and_consumed PASSED 723ms
+
+Statistics: 1 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 736ms
+
+Run Test Suite: res://tests/test_global_manager.gd
+  res://tests/test_global_manager.gd > test_returns_bonus_when_subtotal_is_sufficient STARTED
+  res://tests/test_global_manager.gd > test_returns_bonus_when_subtotal_is_sufficient PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_returns_empty_when_no_bonus_valid STARTED
+  res://tests/test_global_manager.gd > test_returns_empty_when_no_bonus_valid PASSED 5ms
+
+  res://tests/test_global_manager.gd > test_selects_highest_value_bonus STARTED
+  res://tests/test_global_manager.gd > test_selects_highest_value_bonus PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_bonus_applies_when_subtotal_equals_minimum STARTED
+  res://tests/test_global_manager.gd > test_bonus_applies_when_subtotal_equals_minimum PASSED 3ms
+
+  res://tests/test_global_manager.gd > test_remove_bonus_only_removes_one_copy STARTED
+  res://tests/test_global_manager.gd > test_remove_bonus_only_removes_one_copy PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_is_correct_accepts_only_the_right_group STARTED
+  res://tests/test_global_manager.gd > test_is_correct_accepts_only_the_right_group PASSED 3ms
+
+  res://tests/test_global_manager.gd > test_round_has_12_foods_in_plate_proportion STARTED
+  res://tests/test_global_manager.gd > test_round_has_12_foods_in_plate_proportion PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_save_and_load_round_trip STARTED
+  res://tests/test_global_manager.gd > test_save_and_load_round_trip PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_load_progress_survives_null_bonuses STARTED
+  res://tests/test_global_manager.gd > test_load_progress_survives_null_bonuses PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_load_progress_survives_wrong_types STARTED
+  res://tests/test_global_manager.gd > test_load_progress_survives_wrong_types PASSED 4ms
+
+  res://tests/test_global_manager.gd > test_load_progress_ignores_invalid_json STARTED
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'esto'
+   GDScript backtrace (most recent call first):
+       [0] load_progress (res://src/core/global_manager.gd:659)
+       [1] test_load_progress_ignores_invalid_json (res://tests/test_global_manager.gd:116)
+       [2] _execute_test_case (res://addons/gdUnit4/src/core/_TestCase.gd:79)
+       [3] execute (res://addons/gdUnit4/src/core/_TestCase.gd:40)
+       [4] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [5] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [6] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:17)
+       [7] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [8] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:26)
+       [9] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [10] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestSuiteExecutionStage.gd:36)
+       [11] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [12] _execute (res://addons/gdUnit4/src/core/execution/stages/GdUnitTestCaseExecutionStage.gd:35)
+       [13] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [14] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleExecutionStage.gd:28)
+       [15] execute (res://addons/gdUnit4/src/core/execution/stages/IGdUnitExecutionStage.gd:19)
+       [16] _execute (res://addons/gdUnit4/src/core/execution/stages/single/GdUnitTestCaseSingleTestStage.gd:10)
+       [17] execute (res://addons/gdUnit4/src/core/_TestCase.gd:41)
+       [18] test_completed (res://addons/gdUnit4/src/core/_TestCase.gd:86)
+Archivo de guardado inválido; se ignora.
+  res://tests/test_global_manager.gd > test_load_progress_ignores_invalid_json PASSED 4ms
+
+Statistics: 11 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 75ms
+
+Run Test Suite: res://tests/test_eventbus_integration.gd
+  res://tests/test_eventbus_integration.gd > test_bonus_obtained_is_registered_and_saved STARTED
+  res://tests/test_eventbus_integration.gd > test_bonus_obtained_is_registered_and_saved PASSED 4ms
+
+  res://tests/test_eventbus_integration.gd > test_ingredient_selected_updates_state_and_emits_total STARTED
+  res://tests/test_eventbus_integration.gd > test_ingredient_selected_updates_state_and_emits_total PASSED 4ms
+
+  res://tests/test_eventbus_integration.gd > test_invalid_slot_is_ignored STARTED
+  res://tests/test_eventbus_integration.gd > test_invalid_slot_is_ignored PASSED 4ms
+
+  res://tests/test_eventbus_integration.gd > test_food_placed_is_evaluated STARTED
+  res://tests/test_eventbus_integration.gd > test_food_placed_is_evaluated PASSED 4ms
+
+Statistics: 4 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 41ms
+
+Run Test Suite: res://tests/test_player_name.gd
+  res://tests/test_player_name.gd > test_trims_spaces_and_capitalizes STARTED
+  res://tests/test_player_name.gd > test_trims_spaces_and_capitalizes PASSED 4ms
+
+  res://tests/test_player_name.gd > test_removes_numbers_and_symbols STARTED
+  res://tests/test_player_name.gd > test_removes_numbers_and_symbols PASSED 4ms
+
+  res://tests/test_player_name.gd > test_keeps_spanish_letters STARTED
+  res://tests/test_player_name.gd > test_keeps_spanish_letters PASSED 4ms
+
+  res://tests/test_player_name.gd > test_collapses_double_spaces STARTED
+  res://tests/test_player_name.gd > test_collapses_double_spaces PASSED 3ms
+
+  res://tests/test_player_name.gd > test_cuts_long_names_to_14 STARTED
+  res://tests/test_player_name.gd > test_cuts_long_names_to_14 PASSED 4ms
+
+  res://tests/test_player_name.gd > test_rejects_invalid_names STARTED
+  res://tests/test_player_name.gd > test_rejects_invalid_names PASSED 4ms
+
+  res://tests/test_player_name.gd > test_accepts_two_letters STARTED
+  res://tests/test_player_name.gd > test_accepts_two_letters PASSED 4ms
+
+  res://tests/test_player_name.gd > test_set_player_rejects_invalid_and_keeps_previous STARTED
+  res://tests/test_player_name.gd > test_set_player_rejects_invalid_and_keeps_previous PASSED 4ms
+
+  res://tests/test_player_name.gd > test_unknown_avatar_falls_back_to_default STARTED
+  res://tests/test_player_name.gd > test_unknown_avatar_falls_back_to_default PASSED 4ms
+
+Statistics: 9 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 64ms
+
+Run Test Suite: res://tests/test_lunchbox_rules.gd
+  res://tests/test_lunchbox_rules.gd > test_catalog_returns_ingredient_resources STARTED
+  res://tests/test_lunchbox_rules.gd > test_catalog_returns_ingredient_resources PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_every_compartment_has_options STARTED
+  res://tests/test_lunchbox_rules.gd > test_every_compartment_has_options PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_total_adds_prices_of_the_four_compartments STARTED
+  res://tests/test_lunchbox_rules.gd > test_total_adds_prices_of_the_four_compartments PASSED 3ms
+
+  res://tests/test_lunchbox_rules.gd > test_total_ignores_empty_compartments STARTED
+  res://tests/test_lunchbox_rules.gd > test_total_ignores_empty_compartments PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_rule_contains_water STARTED
+  res://tests/test_lunchbox_rules.gd > test_rule_contains_water PASSED 3ms
+
+  res://tests/test_lunchbox_rules.gd > test_rule_no_seals STARTED
+  res://tests/test_lunchbox_rules.gd > test_rule_no_seals PASSED 3ms
+
+  res://tests/test_lunchbox_rules.gd > test_rule_no_sugar_rejects_juice_box STARTED
+  res://tests/test_lunchbox_rules.gd > test_rule_no_sugar_rejects_juice_box PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_rule_only_healthy_needs_complete_lunchbox STARTED
+  res://tests/test_lunchbox_rules.gd > test_rule_only_healthy_needs_complete_lunchbox PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_perfect_lunchbox_gets_three_stars STARTED
+  res://tests/test_lunchbox_rules.gd > test_perfect_lunchbox_gets_three_stars PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_junk_lunchbox_gets_one_star_and_no_time_bonus STARTED
+  res://tests/test_lunchbox_rules.gd > test_junk_lunchbox_gets_one_star_and_no_time_bonus PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_empty_lunchbox_gets_no_stars STARTED
+  res://tests/test_lunchbox_rules.gd > test_empty_lunchbox_gets_no_stars PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_level_catalog_has_three_days STARTED
+  res://tests/test_lunchbox_rules.gd > test_level_catalog_has_three_days PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_only_first_day_is_unlocked_at_start STARTED
+  res://tests/test_lunchbox_rules.gd > test_only_first_day_is_unlocked_at_start PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_reaching_the_goal_unlocks_next_day STARTED
+  res://tests/test_lunchbox_rules.gd > test_reaching_the_goal_unlocks_next_day PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_one_star_short_does_not_pass STARTED
+  res://tests/test_lunchbox_rules.gd > test_one_star_short_does_not_pass PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_best_result_is_kept_when_playing_worse STARTED
+  res://tests/test_lunchbox_rules.gd > test_best_result_is_kept_when_playing_worse PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_passing_last_day_gives_diploma STARTED
+  res://tests/test_lunchbox_rules.gd > test_passing_last_day_gives_diploma PASSED 4ms
+
+  res://tests/test_lunchbox_rules.gd > test_diploma_date_text STARTED
+  res://tests/test_lunchbox_rules.gd > test_diploma_date_text PASSED 9ms
+
+Statistics: 18 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans | PASSED 118ms
+
+Overall Summary: 49 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans |
+Executed test suites: (6/6)
+Executed test cases : (49/49)
+Total execution time: 1s 98ms
+ Open XML Report at: res://reports/report_1/results.xml
+Open HTML Report at: res://reports/report_1/index.html
+Exit code: 0
+Run dispose test resources
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+EXIT=0
