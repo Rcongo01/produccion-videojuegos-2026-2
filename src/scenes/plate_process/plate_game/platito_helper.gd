@@ -29,8 +29,8 @@ enum AgentState {
 @export var energy_regen: float = 20.0
 @export var scan_speed: float = 3.0
 @export var ray_length: float = 900.0
-# Zona de la mesa donde vuela (no entra al panel de información ni a la barra de instrucciones)
-@export var play_area: Rect2 = Rect2(60, 110, 780, 470)
+# Zona de la mesa donde vuela: cubre todas las bandejas, sin entrar al panel de información
+@export var play_area: Rect2 = Rect2(60, 100, 790, 570)
 
 @onready var sprite: Sprite2D = $Sprite
 @onready var raycast: RayCast2D = $RayCast2D
@@ -100,7 +100,10 @@ func is_valid_target(food: Node2D) -> bool:
 		return false
 	if not food.has_method("interact_agent"):
 		return false
-	# Solo alimentos que están en la mesa y todavía no tienen la pista completa
+	# Solo alimentos que puede alcanzar volando por la mesa
+	if not play_area.grow(interact_distance * 0.9).has_point(food.global_position):
+		return false
+	# ...que están en la mesa y todavía no tienen la pista completa
 	return food.current_state == FoodState.DISPONIBLE and food.needs_hint()
 
 
